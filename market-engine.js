@@ -18,6 +18,43 @@
  function draw(key,b,label){const state=$("chart-state-"+key),foot=$("chart-foot-"+key);if(!b.length){if(state)state.textContent="NO CANDLE DATA";if(foot)foot.textContent="Provider returned no usable OHLC bars.";return;}const item=ensureChart(key);const data=b.slice(-150).map(x=>({time:x.time,open:x.open,high:x.high,low:x.low,close:x.close}));item.series.setData(data);item.chart.timeScale().fitContent();const last=b.at(-1),bull=last.close>=last.open;if(state)state.textContent=bull?"LATEST CANDLE · BULLISH":"LATEST CANDLE · BEARISH";if(foot)foot.textContent="Last "+data.length+" candles · O "+fmt(last.open)+" · H "+fmt(last.high)+" · L "+fmt(last.low)+" · C "+fmt(last.close)+" · "+new Date(last.time*1000).toLocaleTimeString();}
  root.innerHTML=chartShell("1 MINUTE","1m")+chartShell("5 MINUTE","5m");
  function card(label,a){let c=a.decision==="BUY"?"buy":a.decision==="SELL"?"sell":"wait";return '<div class="chartbox" style="margin-top:10px"><div class="panel-head"><b>'+label+' ANALYSIS</b><span class="signal '+c+'">'+a.decision+'</span></div><div class="metrics"><div class="metric"><span>EMA 9</span><b>'+fmt(a.ema9)+'</b></div><div class="metric"><span>EMA 21</span><b>'+fmt(a.ema21)+'</b></div><div class="metric"><span>RSI 14</span><b>'+fmt(a.rsi,1)+'</b></div><div class="metric"><span>ATR 14</span><b>'+fmt(a.atr)+'</b></div><div class="metric"><span>Closed candles</span><b>'+a.bars+'</b></div></div><p class="muted" style="font-size:12px;margin:9px 0 0">'+esc(a.reason)+'</p></div>';}
- async function refresh(){if($("status"))$("status").textContent="Market feed اور OHLC candles چیک ہو رہی ہیں…";try{const [q,d1,d5]=await Promise.all([get(base+"?allowStale=false"),get(base+"/ohlc?interval=1m&limit=150"),get(base+"/ohlc?interval=5m&limit=150")]);const b1=normalize(d1),b5=normalize(d5),price=Number(q.mid??q.bid),stamp=q.timestamp,age=Number.isFinite(Number(q.quoteAgeSeconds))?Number(q.quoteAgeSeconds):(stamp?Math.max(0,(Date.now()-Date.parse(stamp))/1000):null),state=String(q.marketState??"").toLowerCase(),fresh=q.stale===false&&(state==="open"||state==="live")&&age!==null&&age<=180&&Number.isFinite(price)&&price>0;const a1=analyze(b1),a5=analyze(b5);if(!fresh){a1.decision=a5.decision="WAIT";a1.reason=a5.reason="Live quote تازہ/کھلا ثابت نہیں؛ سگنل روکا گیا۔";}if($("price"))$("price").textContent=fmt(price);if($("quote-time"))$("quote-time").textContent=stamp?new Date(stamp).toLocaleString():"Quote timestamp unavailable";if($("fresh")){$("fresh").textContent=fresh?"LIVE · FRESH":"STALE / CLOSED";$("fresh").className="value "+(fresh?"green":"");$("fresh").style.fontSize="17px";}if($("engine-state"))$("engine-state").textContent=fresh?"ENGINE CONNECTED":"ENGINE NOT CONNECTED";if($("dot"))$("dot").style.background=fresh?"#20c997":"#e6aa4d";draw("1m",b1,"1 MINUTE");draw("5m",b5,"5 MINUTE");if($("bias-1m"))$("bias-1m").textContent=a1.decision;if($("bias-5m"))$("bias-5m").textContent=a5.decision;if($("score-1m"))$("score-1m").textContent="Score "+(a1.score??"—")+" · "+a1.bars+" bars";if($("score-5m"))$("score-5m").textContent="Score "+(a5.score??"—")+" · "+a5.bars+" bars";if($("analysis"))$("analysis").innerHTML=card("1 MINUTE",a1)+card("5 MINUTE",a5);if($("status"))$("status").textContent="Feed: biquote.io · Charts: TradingView Lightweight Charts · State: "+(q.marketState??"unknown")+" · Quote age: "+(age===null?"unknown":Math.round(age)+" sec")+" · Auto refresh 10 sec";}catch(e){if($("status"))$("status").textContent="Feed / chart error: "+e.message;if($("engine-state"))$("engine-state").textContent="ENGINE OFFLINE";if($("fresh"))$("fresh").textContent="OFFLINE";if($("analysis"))$("analysis").textContent="No analysis: market data unavailable.";}}
+ async function refresh(){
+  if($("status"))$("status").textContent="Market candles اور live quote الگ الگ چیک ہو رہے ہیں…";
+  const results=await Promise.allSettled([
+   get(base),
+   get(base+"/ohlc?interval=1m&limit=150"),
+   get(base+"/ohlc?interval=5m&limit=150")
+  ]);
+  const qres=results[0],r1=results[1],r5=results[2];
+  let b1=[],b5=[],a1,a5,quoteMessage="Quote unavailable",fresh=false;
+  if(r1.status==="fulfilled"){b1=normalize(r1.value);draw("1m",b1,"1 MINUTE");}
+  else {const st=$("chart-state-1m"),ft=$("chart-foot-1m");if(st)st.textContent="OHLC FEED ERROR";if(ft)ft.textContent=r1.reason?.message||"1m candle request failed";}
+  if(r5.status==="fulfilled"){b5=normalize(r5.value);draw("5m",b5,"5 MINUTE");}
+  else {const st=$("chart-state-5m"),ft=$("chart-foot-5m");if(st)st.textContent="OHLC FEED ERROR";if(ft)ft.textContent=r5.reason?.message||"5m candle request failed";}
+  a1=analyze(b1);a5=analyze(b5);
+  if(qres.status==="fulfilled"){
+   const q=qres.value,price=Number(q.mid??q.bid),stamp=q.timestamp;
+   const age=Number.isFinite(Number(q.quoteAgeSeconds))?Number(q.quoteAgeSeconds):(stamp?Math.max(0,(Date.now()-Date.parse(stamp))/1000):null);
+   const state=String(q.marketState??"").toLowerCase();
+   fresh=q.stale===false&&(state==="open"||state==="live")&&age!==null&&age<=180&&Number.isFinite(price)&&price>0;
+   quoteMessage="Quote: "+state+" · age "+(age===null?"unknown":Math.round(age)+" sec");
+   if($("price"))$("price").textContent=fmt(price);
+   if($("quote-time"))$("quote-time").textContent=stamp?new Date(stamp).toLocaleString():"Quote timestamp unavailable";
+   if($("fresh")){$("fresh").textContent=fresh?"LIVE · FRESH":(state==="closed"?"MARKET CLOSED":"STALE QUOTE");$("fresh").className="value "+(fresh?"green":"");$("fresh").style.fontSize="17px";}
+  }else{
+   quoteMessage="Quote error: "+(qres.reason?.message||"request failed");
+   if($("fresh"))$("fresh").textContent="QUOTE OFFLINE";
+  }
+  if(!fresh){a1.decision=a5.decision="WAIT";a1.reason=a5.reason="Live quote تازہ اور مارکیٹ کھلی ثابت نہیں؛ صرف چارٹ دکھایا جا رہا ہے، سگنل روکا گیا ہے۔";}
+  if($("engine-state"))$("engine-state").textContent=fresh?"ENGINE CONNECTED":"ENGINE OFFLINE";
+  if($("dot"))$("dot").style.background=fresh?"#20c997":"#e6aa4d";
+  if($("bias-1m"))$("bias-1m").textContent=a1.decision;
+  if($("bias-5m"))$("bias-5m").textContent=a5.decision;
+  if($("score-1m"))$("score-1m").textContent="Score "+(a1.score??"—")+" · "+a1.bars+" bars";
+  if($("score-5m"))$("score-5m").textContent="Score "+(a5.score??"—")+" · "+a5.bars+" bars";
+  if($("analysis"))$("analysis").innerHTML=card("1 MINUTE",a1)+card("5 MINUTE",a5);
+  const candleState="1m: "+(r1.status==="fulfilled"?b1.length+" bars":"failed")+" · 5m: "+(r5.status==="fulfilled"?b5.length+" bars":"failed");
+  if($("status"))$("status").textContent="Feed: biquote.io · Charts: TradingView · "+quoteMessage+" · "+candleState+" · Refresh 10 sec";
+ }
  refresh();setInterval(refresh,10000);
 })();
