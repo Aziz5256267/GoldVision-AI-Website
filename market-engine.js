@@ -43,7 +43,8 @@
   }
   if($("engine-state"))$("engine-state").textContent=fresh?"Connected":"Not connected";
   if($("dot"))$("dot").style.background=fresh?"#20c997":"#e6aa4d";
-  const candleText="1m "+(r1.status==="fulfilled"?b1.length+" bars":"feed error")+" · 5m "+(r5.status==="fulfilled"?b5.length+" bars":"feed error");
+  const errText=(r)=>r.status==="rejected"?(r.reason?.message||String(r.reason||"unknown error")):"";
+  const candleText="1m "+(r1.status==="fulfilled"?b1.length+" bars":"ERROR: "+errText(r1))+" · 5m "+(r5.status==="fulfilled"?b5.length+" bars":"ERROR: "+errText(r5));
   if($("status"))$("status").textContent="Provider: biquote.io · "+quoteText+" · "+candleText+" · Updated "+new Date().toLocaleTimeString();
  }
  refresh();setInterval(refresh,30000);
