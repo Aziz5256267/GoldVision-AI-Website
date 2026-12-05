@@ -132,9 +132,38 @@ body.gv-clean .gv-navitem{background:#0d1522!important;backdrop-filter:none!impo
 }
 @media(prefers-reduced-motion:reduce){.gv-world-wallpaper .gv-globe-map{animation:gvWorldSpin 24s linear infinite!important}}
 
+
+/* NASA real Earth-at-Night rotating globe background: authentic NASA night-lights globe + brighter clear glass */
+.gv-nasa-earth-wallpaper{
+ position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;
+ object-fit:contain!important;object-position:center center!important;
+ z-index:0!important;pointer-events:none!important;opacity:.52!important;
+ filter:brightness(1.18) contrast(1.12) saturate(1.12) drop-shadow(0 0 38px rgba(61,126,190,.20))!important;
+}
+.gv-world-wallpaper{display:none!important}
+body.gv-clean .gv-nasa-earth-wallpaper{display:none!important}
+.panel,.gv-frame,.tv-shell,.broker,.stat,.metric,.gv-metrics span,
+.gv-navitem,.gv-wallpaper-control,.notice{
+ background:linear-gradient(135deg,rgba(18,29,47,.24),rgba(8,15,27,.18))!important;
+ border-color:rgba(255,211,133,.40)!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.17),inset 0 -1px 0 rgba(255,255,255,.035),
+ 0 12px 34px rgba(0,0,0,.16),0 0 20px rgba(216,169,83,.07)!important;
+ backdrop-filter:blur(7px) saturate(165%)!important;
+ -webkit-backdrop-filter:blur(7px) saturate(165%)!important;
+}
+.panel{background:linear-gradient(135deg,rgba(20,32,51,.28),rgba(8,15,27,.20))!important}
+.tv-shell,.gv-frame{background:rgba(7,14,25,.20)!important}
+.gv-navitem,.stat,.metric,.gv-metrics span{background:rgba(8,16,29,.20)!important}
+.broker{background:linear-gradient(145deg,rgba(67,48,19,.23),rgba(9,17,30,.21))!important}
+.field input,.field select{background:rgba(5,11,21,.28)!important;border-color:rgba(255,211,133,.42)!important}
+body.gv-clean .gv-nasa-earth-wallpaper{display:none!important}
+@media(max-width:700px){.gv-nasa-earth-wallpaper{opacity:.32!important;object-fit:cover!important}}
+@media(prefers-reduced-motion:reduce){.gv-nasa-earth-wallpaper{animation:none!important}}
+
 </style>
 </head>
 <body>
+<video class="gv-nasa-earth-wallpaper" autoplay muted loop playsinline preload="metadata" aria-hidden="true"><source src="https://svs.gsfc.nasa.gov/vis/a000000/a000500/a000556/a000556.mp4" type="video/mp4"></video>
 <div class="gv-world-wallpaper" aria-hidden="true"><svg viewBox="0 0 400 400" role="img" aria-label="Rotating golden world map">
 <defs><radialGradient id="gvGoldOcean" cx="35%" cy="30%"><stop offset="0" stop-color="#57401c" stop-opacity=".72"/><stop offset=".72" stop-color="#101a27" stop-opacity=".9"/><stop offset="1" stop-color="#050a12" stop-opacity=".98"/></radialGradient><clipPath id="gvGlobeClip"><circle cx="200" cy="200" r="184"/></clipPath></defs>
 <circle class="gv-globe-sphere" cx="200" cy="200" r="184"/>
@@ -224,7 +253,7 @@ body.gv-clean .gv-navitem{background:#0d1522!important;backdrop-filter:none!impo
  </aside>
 </div>
 <section class="panel"><a href="index.html">← Back to website</a></section>
-<div class="foot">GoldVision AI · Broker access, account data and order execution require verified provider permissions, security controls and applicable legal approvals.</div>
+<div class="foot">Earth-at-Night globe visualization: NASA/NOAA · GoldVision AI · Broker access, account data and order execution require verified provider permissions, security controls and applicable legal approvals.</div>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
