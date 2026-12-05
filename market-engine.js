@@ -72,7 +72,8 @@
   const q=qr.status==="fulfilled"?qr.value:null;
   const b1=d1?.bars||[],b5=d5?.bars||[];
   const a1=analyze(b1),a5=analyze(b5);
-  if($("frames"))$("frames").innerHTML=frame("1 MINUTE · XAUUSD",a1,b1)+frame("5 MINUTE · XAUUSD",a5,b5);\n  /* GoldVision renders its own SVG candlestick chart from provider OHLC data. */
+  if($("frames"))$("frames").innerHTML=frame("1 MINUTE · XAUUSD",a1,b1)+frame("5 MINUTE · XAUUSD",a5,b5);
+  /* GoldVision renders its own SVG candlestick chart from provider OHLC data. */
   if($("analysis")){
    const card=(label,a)=>'<div class="metric"><span>'+label+'</span><b>'+a.decision+'</b><span>EMA 9: '+fmt(a.ema9)+'</span><span>EMA 21: '+fmt(a.ema21)+'</span><span>RSI 14: '+fmt(a.rsi,1)+'</span><span>ATR 14: '+fmt(a.atr)+'</span><span>Close: '+fmt(a.close)+'</span><span>Candles: '+a.bars+'</span></div>';
    $("analysis").innerHTML='<div class="metrics">'+card("1 MINUTE ANALYSIS",a1)+card("5 MINUTE ANALYSIS",a5)+'</div><p class="muted">EMA trend · RSI momentum · ATR volatility · breakout structure. '+esc(a1.reason)+' '+esc(a5.reason)+'</p>';
