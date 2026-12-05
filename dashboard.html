@@ -107,6 +107,12 @@ async function refreshBroker(){
    el("broker-positions").innerHTML='<table class="history"><thead><tr><th>SYMBOL</th><th>SIDE</th><th>LOTS</th><th>P/L</th><th>ACTION</th></tr></thead><tbody>'+rows+'</tbody></table>';
    el("broker-positions").querySelectorAll("[data-close]").forEach(btn=>btn.addEventListener("click",()=>closeDemoPosition(btn.dataset.close)));
   }
+  const deals=d.history||[];
+  if(!deals.length){el("broker-activity").textContent="No closed/open deal records returned for the last 30 days yet.";}
+  else{
+   const historyRows=deals.slice().reverse().slice(0,30).map(x=>'<tr><td>'+esc(x.time?new Date(x.time).toLocaleString():"—")+'</td><td>'+esc(x.symbol)+'</td><td>'+esc(String(x.type||"").replace("DEAL_TYPE_",""))+'</td><td>'+esc(x.volume)+'</td><td>'+money(Number(x.profit))+'</td></tr>').join("");
+   el("broker-activity").innerHTML='<table class="history"><thead><tr><th>TIME</th><th>SYMBOL</th><th>TYPE</th><th>LOTS</th><th>P/L</th></tr></thead><tbody>'+historyRows+'</tbody></table>';
+  }
   brokerMsg(d.isDemo?"Verified Exness Demo account. Connection: "+d.connectionStatus+". Demo orders are enabled only while connected.":(d.warning||"Waiting for MetaApi to verify this is a Demo account. Trading remains locked."),!d.isDemo);
  }catch(e){
   if(String(e.message).includes("No Exness Demo account is connected")){brokerState("NOT CONNECTED");el("broker-disconnect").hidden=true;brokerMsg("No account is connected yet. Enter your Exness MT5 Demo details above.");}
