@@ -62,7 +62,7 @@ Deno.serve(async (req: Request) => {
       const login = String(body.login || "").trim();
       const password = String(body.password || "");
       if (!/^[0-9]{4,20}$/.test(login)) return json({ error: "MT5 Login ID must contain digits only." }, 400);
-      if (!server || server.length > 120 || !/exness/i.test(server)) return json({ error: "Enter the exact Exness MT5 Demo server name." }, 400);
+      if (!server || server.length > 120 || !/exness/i.test(server) || !/(demo|trial)/i.test(server)) return json({ error: "For safety, enter an Exness server name that explicitly contains Demo or Trial. Do not connect a Real server." }, 400);
       if (password.length < 4 || password.length > 200) return json({ error: "Enter your MT5 trading password." }, 400);
       if (saved?.metaapi_account_id) return json({ error: "A broker account is already linked. Disconnect it before linking another account." }, 409);
 
