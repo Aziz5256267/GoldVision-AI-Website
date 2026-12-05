@@ -55,7 +55,7 @@ a{color:var(--gold2);text-decoration:none}.foot{padding:12px 2px 28px;color:var(
 <script>
 const URL="https://tlkdlcrjycsggufioitf.supabase.co",KEY="sb_publishable_FzZE9Ktv5qQ-Uu7tcO73gQ_sojJ_INf";const sb=supabase.createClient(URL,KEY);const el=id=>document.getElementById(id);
 (async()=>{const {data:{user}}=await sb.auth.getUser();if(!user){location.href="auth.html";return}const {data:p,error}=await sb.from("profiles").select("role,full_name").eq("id",user.id).single();if(error){el("status").textContent=error.message;return}if(p.role==="admin"){location.href="admin.html";return}el("welcome").textContent="Welcome, "+(p.full_name||user.email);el("status").textContent="Signed in as "+user.email})();
-el("logout").onclick=async()=>{await sb.auth.signOut();location.href="auth.html"};
+el("logout").onclick=async()=>{const b=el("logout");b.disabled=true;b.textContent="Logging out…";try{await Promise.race([sb.auth.signOut({scope:"local"}),new Promise(resolve=>setTimeout(resolve,1800))]);}catch(e){}location.replace("auth.html");};
 </script>
 <script src="market-engine.js?v=11"></script>
 </body></html>
