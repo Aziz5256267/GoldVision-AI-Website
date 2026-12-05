@@ -11,6 +11,16 @@
  function analyze(data){let b=(data||[]).filter(x=>!x.isOpen&&[x.open,x.high,x.low,x.close].every(v=>Number.isFinite(Number(v)))).map(x=>({...x,open:Number(x.open),high:Number(x.high),low:Number(x.low),close:Number(x.close)})).sort((a,z)=>new Date(a.openTime)-new Date(z.openTime));if(b.length<30)return{decision:"WAIT",reason:"کم از کم 30 مکمل candles درکار ہیں؛ موجودہ: "+b.length,bars:b.length};let c=b.map(x=>x.close),last=b[b.length-1],e9=ema(c,9),e21=ema(c,21),rv=rsi(c),av=atr(b);if(!av)return{decision:"WAIT",reason:"Indicators ابھی تیار نہیں۔",bars:b.length};let prev=b.slice(-21,-1),hi=Math.max(...prev.map(x=>x.high)),lo=Math.min(...prev.map(x=>x.low)),trend=e9>e21&&last.close>e21?2:(e9<e21&&last.close<e21?-2:0),mom=c[c.length-1]-c[c.length-6],m=mom>av*.35?1:(mom< -av*.35?-1:0),r=rv>=55&&rv<70?1:(rv>30&&rv<=45?-1:0),bo=last.close>hi?2:(last.close<lo?-2:0),score=trend+m+r+bo,decision="WAIT";if(score>=4&&trend>0&&bo>=0)decision="BUY";if(score<=-4&&trend<0&&bo<=0)decision="SELL";return{decision,score,ema9:e9,ema21:e21,rsi:rv,atr:av,close:last.close,bars:b.length,reason:decision==="WAIT"?"اشارے ایک سمت میں متفق نہیں؛ انتظار۔":"تکنیکی اشارے ایک سمت میں ہیں؛ یہ یقینی پیش گوئی نہیں۔"};}
  function chart(bars){const b=(bars||[]).filter(x=>!x.isOpen).slice(-45);if(b.length<2)return '<p class="muted">Candlestick chart کے لیے مزید مکمل candles درکار ہیں۔</p>';const W=720,H=190,p=12,lo=Math.min(...b.map(x=>Number(x.low))),hi=Math.max(...b.map(x=>Number(x.high))),span=hi-lo||1,step=(W-2*p)/b.length,cw=Math.max(2,step*.58);let s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="XAUUSD candlestick chart" style="width:100%;height:auto;display:block">';for(let j=0;j<4;j++){let y=p+j*(H-2*p)/3;s+='<line x1="'+p+'" y1="'+y+'" x2="'+(W-p)+'" y2="'+y+'" stroke="#293746" stroke-width="1"/>';}b.forEach((x,i)=>{let xx=p+i*step+step/2, y=v=>H-p-(Number(v)-lo)/span*(H-2*p),up=Number(x.close)>=Number(x.open),color=up?'#68d6a2':'#ff8585',top=Math.min(y(x.open),y(x.close)),body=Math.max(1,Math.abs(y(x.open)-y(x.close)));s+='<line x1="'+xx+'" y1="'+y(x.high)+'" x2="'+xx+'" y2="'+y(x.low)+'" stroke="'+color+'" stroke-width="1.4"/><rect x="'+(xx-cw/2)+'" y="'+top+'" width="'+cw+'" height="'+body+'" fill="'+color+'" rx="1"/>';});return s+'</svg><div class="muted" style="font-size:11px">Last '+b.length+' closed candles · indicative mid-price</div>';}
  function frame(label,a,bars){let color=a.decision==="BUY"?"#68d6a2":a.decision==="SELL"?"#ff8585":"#e4bd69";return '<div class="gv-frame"><div class="gv-frame-head"><b>'+label+'</b><b style="color:'+color+'">'+a.decision+'</b></div>'+chart(bars)+'<div class="gv-metrics"><span>Close <b>'+fmt(a.close)+'</b></span><span>EMA 9 <b>'+fmt(a.ema9)+'</b></span><span>EMA 21 <b>'+fmt(a.ema21)+'</b></span><span>RSI 14 <b>'+fmt(a.rsi,1)+'</b></span><span>ATR 14 <b>'+fmt(a.atr)+'</b></span><span>Candles <b>'+a.bars+'</b></span></div><p class="muted">'+esc(a.reason)+'</p></div>';}
+ function riskPanel(id,analysis,entry,isFresh){
+  const node=document.getElementById(id);if(!node)return;
+  const dir=analysis?.decision;
+  if(!isFresh||!Number.isFinite(entry)||!Number.isFinite(analysis?.atr)||analysis.atr<=0||!(dir==="BUY"||dir==="SELL")){
+   node.innerHTML='<div class="risk-title"><span>RISK / REWARD LEVELS</span><span class="signal wait">WAIT</span></div><div class="risk-note">'+(isFresh?'No confirmed BUY/SELL setup. Levels are hidden until the engine confirms direction.':'Feed is stale/offline. Levels are hidden to avoid misleading prices.')+'</div>';return;
+  }
+  const distance=analysis.atr*1.5,stop=dir==="BUY"?entry-distance:entry+distance,target=dir==="BUY"?entry+distance*2:entry-distance*2;
+  const fmtPrice=v=>Number(v).toFixed(2),isBuy=dir==="BUY";
+  node.innerHTML='<div class="risk-title"><span>RISK / REWARD LEVELS</span><span class="signal '+(isBuy?'buy':'sell')+'">'+dir+'</span></div><div class="risk-track"><div class="risk-zone tp"><b>TAKE PROFIT · 2R</b><b>'+fmtPrice(target)+'</b></div><div class="risk-zone entry"><b>ENTRY · indicative quote</b><b>'+fmtPrice(entry)+'</b></div><div class="risk-zone sl"><b>STOP LOSS · 1.5 × ATR</b><b>'+fmtPrice(stop)+'</b></div></div><div class="risk-note">Illustrative levels from current quote and closed-candle ATR. These labels sit below the TradingView embed; they are not native drawings inside its chart. Recheck spread, slippage and price before any decision.</div>';
+ }
  async function refresh(){
   if($("status"))$("status").textContent="Market data حاصل کیا جا رہا ہے…";
   const results=await Promise.allSettled([
@@ -43,6 +53,8 @@
    quoteText="Quote error: "+(qr.reason?.message||"request failed");
    if($("fresh")){$("fresh").textContent="QUOTE OFFLINE";$("fresh").style.color="#ff8585";}
   }
+  riskPanel("gv-risk-1m",a1,price,fresh);
+  riskPanel("gv-risk-5m",a5,price,fresh);
   /* Do not overwrite the TradingView chart embeds when the quote feed is stale. */
   if($("engine-state"))$("engine-state").textContent=fresh?"Connected":"Not connected";
   if($("dot"))$("dot").style.background=fresh?"#20c997":"#e6aa4d";
