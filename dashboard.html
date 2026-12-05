@@ -23,7 +23,7 @@ h1,h2,h3,p{margin-top:0}h1{color:var(--gold2);font-size:22px;margin-bottom:3px}h
 .metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.metric{min-width:0;background:#0b1117;border:1px solid #29313a;border-radius:9px;padding:11px;display:grid;gap:5px;color:var(--muted);font-size:11px}.metric b{color:var(--gold2);font-size:15px}.section-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}.kv{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #29313a;color:var(--muted);font-size:12px}.kv b{color:#e8edf2}
 a{color:var(--gold2);text-decoration:none}.foot{padding:12px 2px 28px;color:var(--muted);font-size:11px}
 @media(max-width:1100px){.layout{grid-template-columns:minmax(0,1fr)}.sidecol{display:grid;grid-template-columns:1fr 1fr;gap:12px}.sidecol .panel{margin:0}.sidecol .panel:last-child{grid-column:1/-1}}@media(max-width:600px){#tradingview_chart{height:470px}.sidecol{grid-template-columns:1fr}.sidecol .panel:last-child{grid-column:auto}.metrics{grid-template-columns:1fr}body{padding:10px}.panel{padding:13px}.stats{grid-template-columns:1fr 1fr}.gv-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.trade-grid{grid-template-columns:1fr 1fr}h1{font-size:19px}}
-</style>
+.field input:focus{outline:1px solid var(--gold);border-color:var(--gold)}.secondary{border:1px solid var(--line)}#broker-positions .history{min-width:430px}#broker-positions .history td{vertical-align:middle}</style>
 </head>
 <body>
 <main class="wrap">
@@ -41,21 +41,26 @@ a{color:var(--gold2);text-decoration:none}.foot{padding:12px 2px 28px;color:var(
    <p id="gv-status" class="muted" style="font-size:12px;margin:10px 0 0">Connecting to market data provider…</p>
    <div class="notice">Market data may be indicative or delayed. BUY / SELL / WAIT readings are technical analysis only, not guaranteed predictions or financial advice.</div>
   </section>
-  <section class="panel"><div class="section-head"><h2 style="margin:0">My Trading Account</h2><span class="pill">BROKER DATA · PENDING</span></div><div class="sub">Account metrics will appear after a verified broker connection.</div><div class="stats"><div class="stat"><small>BALANCE</small><b>—</b></div><div class="stat"><small>EQUITY</small><b>—</b></div><div class="stat"><small>FREE MARGIN</small><b>—</b></div><div class="stat"><small>OPEN POSITIONS</small><b>—</b></div></div></section>
-  <section class="panel"><div class="section-head"><h2 style="margin:0">Trading History</h2><span class="pill">AWAITING BROKER</span></div><div class="sub">Broker-confirmed orders and closed trades will appear here after integration.</div><div style="overflow-x:auto;margin-top:10px"><table class="history"><thead><tr><th>TIME</th><th>SYMBOL</th><th>TYPE</th><th>VOLUME</th><th>RESULT</th></tr></thead><tbody><tr><td colspan="5">No broker connection · No trading records</td></tr></tbody></table></div></section>
+  <section class="panel" id="broker-account-panel"><div class="section-head"><h2 style="margin:0">My Exness Demo Account</h2><span class="pill" id="broker-account-state">NOT CONNECTED</span></div><div class="sub" id="broker-account-caption">Connect your Exness MT5 Demo account to show broker-confirmed values here.</div><div class="stats"><div class="stat"><small>BALANCE</small><b id="broker-balance">—</b></div><div class="stat"><small>EQUITY</small><b id="broker-equity">—</b></div><div class="stat"><small>FREE MARGIN</small><b id="broker-free-margin">—</b></div><div class="stat"><small>OPEN POSITIONS</small><b id="broker-open-count">—</b></div></div><div id="broker-positions" style="overflow-x:auto;margin-top:14px"><div class="muted">No connected account.</div></div></section>
+  <section class="panel"><div class="section-head"><h2 style="margin:0">Recent Demo Activity</h2><span class="pill">LIVE ACCOUNT DATA</span></div><div class="sub">Open positions are listed above. Closed-trade history will be added after the first connection test.</div><div id="broker-activity" class="muted" style="margin-top:10px">No broker activity yet.</div></section>
  </div>
  <aside class="sidecol">
   <section class="panel broker">
-   <div class="broker-head"><div class="broker-brand"><div class="broker-icon">↔</div><div><h2 style="margin:0">Connect Your Broker</h2><div class="sub">Your broker account · Your control</div></div></div><span class="pill">NOT CONNECTED</span></div>
-   <p class="muted" style="margin:14px 0 10px">Create your GoldVision account first, then connect a supported broker using its approved API or secure authorization method.</p>
-   <div class="field"><label>SELECT BROKER</label><select disabled><option>Broker integrations are being prepared</option></select></div>
-   <button type="button" disabled style="width:100%;margin-top:11px">Connect Broker · Coming Soon</button>
-   <div class="notice">No broker is connected yet. Never enter or share broker passwords in this page. Each broker requires its own approved integration.</div>
+   <div class="broker-head"><div class="broker-brand"><div class="broker-icon">↔</div><div><h2 style="margin:0">Exness · MT5 Connection</h2><div class="sub">Demo account only · GoldVision AI</div></div></div><span class="pill" id="broker-state">NOT CONNECTED</span></div>
+   <p class="muted" style="margin:14px 0 10px">Enter the MT5 Demo account details issued by Exness. GoldVision sends them securely to the GoldVision server, then to MetaApi for the MT5 connection.</p>
+   <div class="field"><label>MT5 DEMO SERVER NAME</label><input id="mt5-server" autocomplete="off" placeholder="Exact server name shown by Exness"></div>
+   <div class="field" style="margin-top:9px"><label>MT5 LOGIN ID</label><input id="mt5-login" inputmode="numeric" autocomplete="off" placeholder="Numbers only"></div>
+   <div class="field" style="margin-top:9px"><label>MT5 MASTER / TRADING PASSWORD</label><input id="mt5-password" type="password" autocomplete="new-password" placeholder="Demo trading password"></div>
+   <button id="broker-connect" type="button" style="width:100%;margin-top:11px">Connect Exness Demo</button>
+   <button id="broker-refresh" type="button" class="secondary" style="width:100%;margin-top:8px;background:#28323c;color:#f4f6f8">Refresh Connection</button>
+   <button id="broker-disconnect" type="button" style="width:100%;margin-top:8px;background:#303944;color:#f4f6f8" hidden>Disconnect Demo</button>
+   <div id="broker-message" class="notice" role="status">Demo-only safety lock: orders are rejected unless MetaApi confirms the account type is DEMO. Do not use a Real-account password here.</div>
+   <div class="notice">Security note: the MT5 password is sent over HTTPS to MetaApi to maintain the connection. It is not saved in GoldVision's database or browser storage. MetaApi stores the credentials for its cloud terminal.</div>
   </section>
-  <section class="panel"><h2>Place a Trade</h2><div class="sub">Order panel preview · execution disabled until authorized broker integration and demo testing.</div>
-   <div class="trade-grid" style="margin-top:13px"><div class="field"><label>SYMBOL</label><select disabled><option>XAUUSD</option></select></div><div class="field"><label>LOT SIZE</label><input disabled value="0.01"></div><div class="field"><label>STOP LOSS (OPTIONAL)</label><input disabled placeholder="Optional price"></div><div class="field"><label>TAKE PROFIT (OPTIONAL)</label><input disabled placeholder="Optional price"></div></div>
-   <div class="trade-actions"><button class="buy" disabled>BUY</button><button class="sell" disabled>SELL</button></div>
-   <div class="notice">Trading is currently disabled. SL and TP are designed as optional fields; no order will require them by default.</div>
+  <section class="panel"><h2>Place a Demo Trade</h2><div class="sub">Orders go to the linked Exness MT5 account only after Demo status and connection are verified. Initial test size is limited to 0.01–0.05 lots.</div>
+   <div class="trade-grid" style="margin-top:13px"><div class="field"><label>SYMBOL (CHECK EXNESS NAME)</label><input id="trade-symbol" value="XAUUSD" autocomplete="off"></div><div class="field"><label>LOT SIZE · MAX 0.05</label><input id="trade-volume" type="number" min="0.01" max="0.05" step="0.01" value="0.01"></div><div class="field"><label>STOP LOSS (OPTIONAL PRICE)</label><input id="trade-sl" type="number" min="0" step="0.01" placeholder="Optional"></div><div class="field"><label>TAKE PROFIT (OPTIONAL PRICE)</label><input id="trade-tp" type="number" min="0" step="0.01" placeholder="Optional"></div></div>
+   <div class="trade-actions"><button class="buy" id="trade-buy" type="button">BUY · DEMO</button><button class="sell" id="trade-sell" type="button">SELL · DEMO</button></div>
+   <div class="notice">Real-account trading is not supported by this GoldVision integration. Verify symbol, lot size, SL and TP before every Demo order.</div>
   </section>
   <section class="panel"><h2>Terminal Features</h2><div class="kv"><span>Native candlestick chart</span><b>Available</b></div><div class="kv"><span>Technical indicators</span><b>Analysis engine</b></div><div class="kv"><span>Broker account sync</span><b>In development</b></div><div class="kv"><span>Live order execution</span><b>Not enabled</b></div></section>
  </aside>
@@ -68,6 +73,88 @@ a{color:var(--gold2);text-decoration:none}.foot{padding:12px 2px 28px;color:var(
 const URL="https://tlkdlcrjycsggufioitf.supabase.co",KEY="sb_publishable_FzZE9Ktv5qQ-Uu7tcO73gQ_sojJ_INf";const sb=supabase.createClient(URL,KEY);const el=id=>document.getElementById(id);
 (async()=>{const {data:{user}}=await sb.auth.getUser();if(!user){location.href="auth.html";return}const {data:p,error}=await sb.from("profiles").select("role,full_name").eq("id",user.id).single();if(error){el("status").textContent=error.message;return}if(p.role==="admin"){location.href="admin.html";return}el("welcome").textContent="Welcome, "+(p.full_name||user.email);el("status").textContent="Signed in as "+user.email})().catch(e=>{el("status").textContent="Account check failed: "+(e.message||"Please sign in again.")});
 el("logout").onclick=async()=>{const b=el("logout");b.disabled=true;b.textContent="Logging out…";try{await Promise.race([sb.auth.signOut({scope:"local"}),new Promise(resolve=>setTimeout(resolve,1800))]);}catch(e){}location.replace("auth.html");};
+
+const brokerFunctionUrl=URL+"/functions/v1/goldvision-metaapi";
+async function brokerCall(payload){
+ const {data:{session}}=await sb.auth.getSession();
+ if(!session?.access_token) throw new Error("Session expired. Please log in again.");
+ const response=await fetch(brokerFunctionUrl,{method:"POST",headers:{"Content-Type":"application/json","apikey":KEY,"Authorization":"Bearer "+session.access_token},body:JSON.stringify(payload)});
+ const data=await response.json().catch(()=>({error:"Invalid server response"}));
+ if(!response.ok) throw new Error(data.error||data.message||("Broker service error "+response.status));
+ return data;
+}
+const money=v=>Number.isFinite(Number(v))?Number(v).toFixed(2):"—";
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function brokerMsg(message,isError=false){const n=el("broker-message");n.textContent=message;n.style.borderColor=isError?"#9c3348":"#6c542d";n.style.color=isError?"#ff9aaa":"#d7c18f";}
+function brokerState(text){el("broker-state").textContent=text;el("broker-account-state").textContent=text;}
+async function refreshBroker(){
+ const b=el("broker-refresh");b.disabled=true;b.textContent="Checking…";
+ try{
+  const d=await brokerCall({action:"refresh"});
+  brokerState(d.connectionStatus||d.state||"CHECKING");
+  el("broker-disconnect").hidden=false;
+  el("broker-account-caption").textContent=(d.loginMasked||"Exness MT5")+" · "+(d.server||"")+" · "+(d.region||"");
+  if(d.account&&d.account.balance!==undefined){
+   el("broker-balance").textContent=money(d.account.balance)+" "+(d.account.currency||"");
+   el("broker-equity").textContent=money(d.account.equity)+" "+(d.account.currency||"");
+   el("broker-free-margin").textContent=money(d.account.freeMargin)+" "+(d.account.currency||"");
+  }
+  const positions=d.positions||[];
+  el("broker-open-count").textContent=String(positions.length);
+  if(!positions.length){el("broker-positions").innerHTML='<div class="muted">No open positions.</div>';}
+  else{
+   const rows=positions.map(p=>'<tr><td>'+esc(p.symbol)+'</td><td>'+esc(String(p.type||"").replace("POSITION_TYPE_",""))+'</td><td>'+esc(p.volume)+'</td><td>'+money(Number(p.profit))+'</td><td><button type="button" data-close="'+esc(p.id)+'" style="padding:6px 9px;background:#9c3348;color:white">Close</button></td></tr>').join("");
+   el("broker-positions").innerHTML='<table class="history"><thead><tr><th>SYMBOL</th><th>SIDE</th><th>LOTS</th><th>P/L</th><th>ACTION</th></tr></thead><tbody>'+rows+'</tbody></table>';
+   el("broker-positions").querySelectorAll("[data-close]").forEach(btn=>btn.addEventListener("click",()=>closeDemoPosition(btn.dataset.close)));
+  }
+  brokerMsg(d.isDemo?"Verified Exness Demo account. Connection: "+d.connectionStatus+". Demo orders are enabled only while connected.":(d.warning||"Waiting for MetaApi to verify this is a Demo account. Trading remains locked."),!d.isDemo);
+ }catch(e){
+  if(String(e.message).includes("No Exness Demo account is connected")){brokerState("NOT CONNECTED");el("broker-disconnect").hidden=true;brokerMsg("No account is connected yet. Enter your Exness MT5 Demo details above.");}
+  else brokerMsg(e.message,true);
+ }finally{b.disabled=false;b.textContent="Refresh Connection";}
+}
+async function connectBroker(){
+ const b=el("broker-connect"),server=el("mt5-server").value.trim(),login=el("mt5-login").value.trim(),password=el("mt5-password").value;
+ if(!server||!login||!password){brokerMsg("Please enter the MT5 Demo Server, Login ID and password.",true);return;}
+ if(!confirm("Connect this Exness MT5 account to GoldVision AI? Continue only if this is a DEMO account."))return;
+ b.disabled=true;b.textContent="Connecting…";brokerMsg("Submitting secure Demo connection request…");
+ try{
+  const d=await brokerCall({action:"connect",server,login,password});
+  el("mt5-password").value="";
+  brokerState(d.state||"CONNECTING");el("broker-disconnect").hidden=false;
+  brokerMsg(d.message||"Demo account request submitted. Press Refresh Connection in a moment.");
+  el("broker-account-caption").textContent=(d.loginMasked||"MT5 Demo")+" · "+server;
+ }catch(e){el("mt5-password").value="";brokerMsg(e.message,true);}
+ finally{b.disabled=false;b.textContent="Connect Exness Demo";}
+}
+async function placeDemoTrade(side){
+ const symbol=el("trade-symbol").value.trim(),volume=Number(el("trade-volume").value),sl=el("trade-sl").value,tp=el("trade-tp").value;
+ if(!confirm("Send "+side+" "+volume+" lot "+symbol+" order to your linked EXNESS DEMO account? This is a real order on the Demo account, not a simulation."))return;
+ const btn=el(side==="BUY"?"trade-buy":"trade-sell");btn.disabled=true;btn.textContent="Sending…";
+ try{
+  const d=await brokerCall({action:"trade",side,symbol,volume,stopLoss:sl,takeProfit:tp});
+  brokerMsg("Demo order accepted. Ticket: "+(d.result?.orderId||"submitted"));
+  await refreshBroker();
+ }catch(e){brokerMsg(e.message,true);}
+ finally{btn.disabled=false;btn.textContent=side+" · DEMO";}
+}
+async function closeDemoPosition(positionId){
+ if(!confirm("Close this position on your Exness DEMO account?"))return;
+ try{const d=await brokerCall({action:"close",positionId});brokerMsg("Demo position close submitted.");await refreshBroker();}
+ catch(e){brokerMsg(e.message,true);}
+}
+async function disconnectBroker(){
+ if(!confirm("Remove this MetaApi Demo connection from GoldVision AI?"))return;
+ const b=el("broker-disconnect");b.disabled=true;
+ try{await brokerCall({action:"disconnect"});brokerState("NOT CONNECTED");el("broker-disconnect").hidden=true;el("broker-balance").textContent="—";el("broker-equity").textContent="—";el("broker-free-margin").textContent="—";el("broker-open-count").textContent="—";el("broker-positions").textContent="No connected account.";brokerMsg("Demo connection removed.");}
+ catch(e){brokerMsg(e.message,true);}
+ finally{b.disabled=false;}
+}
+el("broker-connect").addEventListener("click",connectBroker);
+el("broker-refresh").addEventListener("click",refreshBroker);
+el("broker-disconnect").addEventListener("click",disconnectBroker);
+el("trade-buy").addEventListener("click",()=>placeDemoTrade("BUY"));
+el("trade-sell").addEventListener("click",()=>placeDemoTrade("SELL"));
 </script>
 <script src="https://s3.tradingview.com/tv.js"></script>
 <script>
