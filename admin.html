@@ -12,7 +12,10 @@
 <div class="card"><small>1 MINUTE BIAS</small><div class="value" id="gv-bias-1m">WAIT</div><div class="muted" style="font-size:11px" id="gv-score-1m">Awaiting candles</div></div>
 <div class="card"><small>5 MINUTE BIAS</small><div class="value" id="gv-bias-5m">WAIT</div><div class="muted" style="font-size:11px" id="gv-score-5m">Awaiting candles</div></div>
 </section>
-<section id="gv-engine" class="panel"><div class="panel-head"><div><div class="eyebrow">PRICE ACTION</div><h2>Live Candlestick Charts · XAUUSD</h2></div><span class="pill">AUTO REFRESH · 10 SEC</span></div><div id="gv-frames" class="chart-grid"><div class="chartbox muted">Loading 1-minute candles…</div><div class="chartbox muted">Loading 5-minute candles…</div></div><p class="muted" id="gv-status" style="font-size:11px;margin:12px 0 0">Connecting to market data provider…</p></section>
+<section id="gv-engine" class="panel"><div class="panel-head"><div><div class="eyebrow">PRICE ACTION</div><h2>Live Candlestick Charts · XAUUSD</h2></div><span class="pill">AUTO REFRESH · 10 SEC</span></div><div id="gv-frames" class="chart-grid">
+<div class="chartbox"><div class="charthead"><b class="tf">XAUUSD · 1 MINUTE</b><span class="pill">TradingView</span></div><div class="tv-chart" style="height:320px"><iframe title="XAUUSD 1 minute TradingView candlestick chart" src="https://s.tradingview.com/widgetembed/?frameElementId=goldvision-admin-xauusd-1m&symbol=OANDA%3AXAUUSD&interval=1&hidesidetoolbar=0&symboledit=1&saveimage=0&toolbarbg=%23090f17&studies=STD%3BEMA%2CSTD%3BRSI&theme=dark&style=1&timezone=Etc%2FUTC&withdateranges=1&hideideas=1&locale=en" style="width:100%;height:100%;border:0" loading="lazy" allowtransparency="true" allowfullscreen></iframe></div><div class="chart-foot"><span>1-minute candles · external TradingView feed</span></div></div>
+<div class="chartbox"><div class="charthead"><b class="tf">XAUUSD · 5 MINUTE</b><span class="pill">TradingView</span></div><div class="tv-chart" style="height:320px"><iframe title="XAUUSD 5 minute TradingView candlestick chart" src="https://s.tradingview.com/widgetembed/?frameElementId=goldvision-admin-xauusd-5m&symbol=OANDA%3AXAUUSD&interval=5&hidesidetoolbar=0&symboledit=1&saveimage=0&toolbarbg=%23090f17&studies=STD%3BEMA%2CSTD%3BRSI&theme=dark&style=1&timezone=Etc%2FUTC&withdateranges=1&hideideas=1&locale=en" style="width:100%;height:100%;border:0" loading="lazy" allowtransparency="true" allowfullscreen></iframe></div><div class="chart-foot"><span>5-minute candles · external TradingView feed</span></div></div>
+</div><p class="muted" id="gv-status" style="font-size:11px;margin:12px 0 0">Connecting to market data provider…</p></section>
 <div class="lower"><section class="panel"><div class="panel-head"><div><div class="eyebrow">TECHNICAL INDICATORS</div><h2>Market Analysis</h2></div><span class="pill">EMA · RSI · ATR · STRUCTURE</span></div><div id="gv-analysis" class="muted">Waiting for market candles…</div></section>
 <section class="panel"><div class="panel-head"><div><div class="eyebrow">ACCOUNT MANAGEMENT</div><h2>Registered Accounts</h2></div><span class="pill" id="count">— ACCOUNTS</span></div><div id="users" class="muted">Loading accounts…</div></section></div>
 <section class="panel" id="gv-h1-strategy">
@@ -34,7 +37,23 @@
 <div class="metric"><span>DAILY TRADE CAP</span><b>3</b></div>
 <div class="metric"><span>DAILY LOSS LIMIT</span><b>3%</b></div>
 </div>
-<div class="notice" style="margin-top:13px">Strategy rules are displayed for review. This panel does not yet generate an automated H1 signal or contain verified Trader.AI backtest results. Backtest statistics must be populated from an actual completed run; no performance is assumed or invented.</div>
+<div class="notice" style="margin-top:13px">Strategy rules are displayed for review. This panel does not yet generate an automated H1 signal. Historical backtest results are shown in the report below.</div>
+</section>
+</section>
+<section class="panel" id="gv-backtest-report">
+<div class="panel-head"><div><div class="eyebrow">TRADER.AI · HISTORICAL TEST</div><h2>Gold H1 Backtest Results</h2><p class="muted" style="margin:5px 0 0;font-size:12px">XAUUSD · 1H · 01 Jan 2025 – 04 Dec 2026 · Initial balance $10,000</p></div><span class="pill" style="border-color:#80505a;color:#ff9aa9">LIMITED QUALITY · NEGATIVE</span></div>
+<div class="metrics">
+<div class="metric"><span>TOTAL RETURN</span><b style="color:var(--red)">−8.29%</b></div>
+<div class="metric"><span>MAX DRAWDOWN</span><b>13.45%</b></div>
+<div class="metric"><span>WIN RATE</span><b>22.58%</b></div>
+<div class="metric"><span>PROFIT FACTOR</span><b style="color:var(--red)">0.90</b></div>
+<div class="metric"><span>COMPLETED TRADES</span><b>403</b></div>
+<div class="metric"><span>SHARPE RATIO</span><b>−0.38</b></div>
+<div class="metric"><span>FINAL EQUITY</span><b>$9,171.16</b></div>
+<div class="metric"><span>DATA BARS</span><b>11,270</b></div>
+</div>
+<div class="notice" style="margin-top:12px"><b style="color:#ffbf69">Interpretation:</b> This version lost money in the tested period and is not ready for live trading. Trader.AI rated the report LIMITED because 600 warm-up bars were unavailable before the test start, and 8 entries were rejected for being below the minimum lot. One position remained open at the end. The report also notes that margin calls are not simulated and gap fills may flatter results.</div>
+<div class="chart-foot" style="margin-top:10px"><span>Costs used: 25 ticks spread · 5 ticks slippage · 100:1 leverage · $0 commission</span><a href="https://trader.ai/backtests/3a25577d-7bbb-be8b-27ca-5931a38350ec" target="_blank" rel="noopener" style="color:var(--gold)">Open full Trader.AI report ↗</a></div>
 </section>
 <section class="panel"><div class="eyebrow">SYSTEM INFORMATION</div><h2 style="margin:5px 0 10px">Engine & Data Status</h2><p class="notice">GoldVision AI is an analysis-only tool. It does not place trades. Candles and prices depend on the external indicative market-data feed. If the provider is offline, closed, or stale, the dashboard will show WAIT rather than inventing a signal. Tick volume is not centralized exchange volume.</p></section>
 </main><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
