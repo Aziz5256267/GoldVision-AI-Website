@@ -29,7 +29,7 @@ body{padding:0;background:#050810;color:#f5f7fb;overflow-x:hidden}
 body:before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:radial-gradient(ellipse at 72% 28%,rgba(183,119,24,.2),transparent 36%),radial-gradient(ellipse at 15% 80%,rgba(34,70,125,.16),transparent 40%),linear-gradient(135deg,#050810,#0a101c 55%,#080b12);background-size:160% 160%;animation:gvAmbient 24s ease-in-out infinite alternate}
 body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.22;background-image:radial-gradient(circle at 15% 24%,#e9b84f 0 1px,transparent 2px),radial-gradient(circle at 75% 68%,#e9b84f 0 1px,transparent 2px);background-size:170px 190px,230px 210px;animation:gvParticles 35s linear infinite}
 @keyframes gvAmbient{from{background-position:0% 40%}to{background-position:100% 60%}}@keyframes gvParticles{from{transform:translateY(0)}to{transform:translateY(-35px)}}
-.wrap{max-width:1700px;padding:0 18px;margin:auto}header{padding:15px 4px 17px;border-bottom:1px solid var(--line);background:linear-gradient(90deg,rgba(5,8,16,.96),rgba(12,17,28,.86))}
+.wrap{position:relative;z-index:1;max-width:1700px;padding:0 18px;margin:auto}header{padding:15px 4px 17px;border-bottom:1px solid var(--line);background:linear-gradient(90deg,rgba(5,8,16,.96),rgba(12,17,28,.86))}
 .brand{font-size:26px;letter-spacing:1.3px;text-shadow:0 0 22px rgba(232,184,79,.3)}
 .panel{background:linear-gradient(145deg,rgba(13,21,35,.92),rgba(7,12,22,.94));border:1px solid rgba(195,157,77,.22);border-radius:16px;box-shadow:0 12px 36px rgba(0,0,0,.22);backdrop-filter:blur(9px)}
 .layout{grid-template-columns:132px minmax(0,1.65fr) minmax(300px,.78fr);gap:13px}
@@ -54,7 +54,7 @@ body.gv-clean:before{background:#080e18}body.gv-clean:after{display:none}body.gv
 
 
 /* Rotating GoldVision world-map wallpaper */
-.gv-world-wallpaper{position:fixed;z-index:-1;pointer-events:none;right:-9vw;top:10vh;width:min(58vw,690px);aspect-ratio:1;border-radius:50%;opacity:.22;filter:drop-shadow(0 0 35px rgba(226,169,60,.28));}
+.gv-world-wallpaper{position:fixed;z-index:0;pointer-events:none;right:-9vw;top:10vh;width:min(58vw,690px);aspect-ratio:1;border-radius:50%;opacity:.22;filter:drop-shadow(0 0 35px rgba(226,169,60,.28));}
 .gv-world-wallpaper svg{width:100%;height:100%;overflow:visible}
 .gv-globe-sphere{fill:url(#gvGoldOcean);stroke:rgba(255,211,120,.6);stroke-width:1.2}
 .gv-globe-grid{fill:none;stroke:rgba(232,190,103,.34);stroke-width:1}
@@ -62,7 +62,7 @@ body.gv-clean:before{background:#080e18}body.gv-clean:after{display:none}body.gv
 .gv-globe-land{fill:#d6a342;stroke:#f8d98e;stroke-width:1.2;opacity:.9}
 @keyframes gvWorldSpin{from{transform:rotateY(0deg) rotateZ(-7deg)}to{transform:rotateY(360deg) rotateZ(-7deg)}}
 .tv-shell{isolation:isolate}
-.tv-shell .gv-chart-globe{position:absolute;z-index:0;pointer-events:none;width:310px;height:310px;right:3%;top:50px;opacity:.23;filter:drop-shadow(0 0 20px rgba(231,175,66,.25))}
+.tv-shell .gv-chart-globe{position:absolute;z-index:2;pointer-events:none;width:310px;height:310px;right:3%;top:50px;opacity:.13;filter:drop-shadow(0 0 20px rgba(231,175,66,.25))}
 .tv-shell .gv-chart-globe svg{width:100%;height:100%}
 .tv-shell .gv-chart-globe .gv-globe-map{transform-origin:200px 200px;animation:gvWorldSpin 22s linear infinite}
 .tv-shell #tradingview_chart{position:relative;z-index:1}
