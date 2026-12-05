@@ -14,7 +14,7 @@ h1,h2,h3,p{margin-top:0}h1{color:var(--gold2);font-size:22px;margin-bottom:3px}h
 .pill{display:inline-block;border:1px solid var(--line);border-radius:30px;padding:4px 9px;font-size:11px;color:var(--gold2);white-space:nowrap}
 .topline{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 #gv-price{font-size:27px;color:var(--gold2);font-weight:850}.market-meta{font-size:12px;color:var(--muted)}
-.tv-shell{border:1px solid var(--line);border-radius:12px;background:#0b1117;padding:10px;margin:12px 0;overflow:hidden}.tv-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:3px 2px 10px}.tv-note{font-size:11px;padding:8px 2px 0}#tradingview_chart{min-height:190px;height:auto;width:100%}.gv-frame{border:1px solid #303944;border-radius:12px;padding:13px;margin:12px 0;background:#0d131a;min-width:0}.gv-frame-head{display:flex;justify-content:space-between;gap:12px}.gv-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}.gv-metrics span{display:block;background:#111820;border:1px solid #27313b;border-radius:8px;padding:7px;color:#9aa4af;font-size:11px;min-width:0;overflow-wrap:anywhere}.gv-metrics b{display:block;color:#f4d58a;font-size:14px;margin-top:2px}
+.tv-shell{border:1px solid var(--line);border-radius:12px;background:#0b1117;padding:10px;margin:12px 0;overflow:hidden}.tv-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:3px 2px 10px}.tv-note{font-size:11px;padding:8px 2px 0}#tradingview_chart{min-height:500px;height:500px;width:100%}.gv-frame{border:1px solid #303944;border-radius:12px;padding:13px;margin:12px 0;background:#0d131a;min-width:0}.gv-frame-head{display:flex;justify-content:space-between;gap:12px}.gv-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}.gv-metrics span{display:block;background:#111820;border:1px solid #27313b;border-radius:8px;padding:7px;color:#9aa4af;font-size:11px;min-width:0;overflow-wrap:anywhere}.gv-metrics b{display:block;color:#f4d58a;font-size:14px;margin-top:2px}
 .broker{border-color:#71582e;background:linear-gradient(145deg,#1b1a16,#11161c)}.broker-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.broker-brand{display:flex;align-items:center;gap:10px}.broker-icon{width:42px;height:42px;border:1px solid #71582e;background:#2a2113;border-radius:11px;display:grid;place-items:center;color:var(--gold2);font-weight:900;font-size:19px}
 .layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,.85fr);gap:14px;align-items:start}.maincol,.sidecol{min-width:0}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-top:13px}.stat{background:#0b1117;border:1px solid #29313a;border-radius:9px;padding:11px;min-width:0}.stat small{display:block;color:var(--muted);font-size:11px}.stat b{display:block;color:#e8edf2;font-size:16px;margin-top:3px}
 .trade-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field label{display:block;color:var(--muted);font-size:11px;margin-bottom:5px}.field input,.field select{width:100%;padding:11px;border-radius:8px;border:1px solid var(--line);background:#090e13;color:#e8edf2}.trade-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.buy{background:#147a5d;color:white}.sell{background:#9c3348;color:white}
@@ -22,7 +22,7 @@ h1,h2,h3,p{margin-top:0}h1{color:var(--gold2);font-size:22px;margin-bottom:3px}h
 .history{width:100%;border-collapse:collapse;font-size:12px}.history th,.history td{text-align:left;padding:10px;border-bottom:1px solid var(--line);color:var(--muted)}
 .metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.metric{min-width:0;background:#0b1117;border:1px solid #29313a;border-radius:9px;padding:11px;display:grid;gap:5px;color:var(--muted);font-size:11px}.metric b{color:var(--gold2);font-size:15px}.section-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}.kv{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #29313a;color:var(--muted);font-size:12px}.kv b{color:#e8edf2}
 a{color:var(--gold2);text-decoration:none}.foot{padding:12px 2px 28px;color:var(--muted);font-size:11px}
-@media(max-width:1100px){.layout{grid-template-columns:minmax(0,1fr)}.sidecol{display:grid;grid-template-columns:1fr 1fr;gap:12px}.sidecol .panel{margin:0}.sidecol .panel:last-child{grid-column:1/-1}}@media(max-width:600px){#tradingview_chart{min-height:190px;height:auto}.sidecol{grid-template-columns:1fr}.sidecol .panel:last-child{grid-column:auto}.metrics{grid-template-columns:1fr}body{padding:10px}.panel{padding:13px}.stats{grid-template-columns:1fr 1fr}.gv-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.trade-grid{grid-template-columns:1fr 1fr}h1{font-size:19px}}
+@media(max-width:1100px){.layout{grid-template-columns:minmax(0,1fr)}.sidecol{display:grid;grid-template-columns:1fr 1fr;gap:12px}.sidecol .panel{margin:0}.sidecol .panel:last-child{grid-column:1/-1}}@media(max-width:600px){#tradingview_chart{min-height:460px;height:460px}.sidecol{grid-template-columns:1fr}.sidecol .panel:last-child{grid-column:auto}.metrics{grid-template-columns:1fr}body{padding:10px}.panel{padding:13px}.stats{grid-template-columns:1fr 1fr}.gv-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.trade-grid{grid-template-columns:1fr 1fr}h1{font-size:19px}}
 .field input:focus{outline:1px solid var(--gold);border-color:var(--gold)}.secondary{border:1px solid var(--line)}#broker-positions .history{min-width:430px}#broker-positions .history td{vertical-align:middle}</style>
 </head>
 <body>
@@ -36,7 +36,38 @@ a{color:var(--gold2);text-decoration:none}.foot{padding:12px 2px 28px;color:var(
   <section class="panel" id="gv-engine">
    <div class="section-head"><div><h2 style="margin:0">XAUUSD · Gold Market</h2><div class="market-meta">Gold Spot · USD · Native GoldVision candlestick engine</div></div><span class="pill" id="gv-fresh">Checking market…</span></div>
    <div style="display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin:12px 0"><div><span class="muted">Indicative market price</span><div id="gv-price">—</div><div id="gv-quote-time" class="market-meta"></div></div><div class="market-meta">TIMEFRAMES · 1 MIN / 5 MIN</div></div>
-   <div class="tv-shell"><div class="tv-head"><b>GoldVision Live Candlestick Chart</b><span class="pill">1 MINUTE · OHLC FEED</span></div><div id="tradingview_chart" aria-label="TradingView XAUUSD chart"></div><div class="muted tv-note">Candles are rendered from the same XAUUSD OHLC feed used by the GoldVision analysis engine.</div></div><div id="gv-frames">Loading GoldVision indicator analysis…</div>
+   <div class="tv-shell"><div class="tv-head"><b>GoldVision Live Candlestick Chart</b><span class="pill">1 MINUTE · OHLC FEED</span></div><div id="tradingview_chart" aria-label="TradingView XAUUSD chart">
+     <div class="tradingview-widget-container" style="height:500px;width:100%">
+      <div class="tradingview-widget-container__widget" style="height:calc(100% - 32px);width:100%"></div>
+      <div class="tradingview-widget-copyright" style="font-size:11px;padding-top:4px"><a href="https://www.tradingview.com/symbols/OANDA-XAUUSD/" rel="noopener nofollow" target="_blank">XAUUSD chart</a> <span>by TradingView</span></div>
+      <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js" async>
+       {
+        "allow_symbol_change": true,
+        "calendar": false,
+        "details": false,
+        "hide_side_toolbar": false,
+        "hide_top_toolbar": false,
+        "hide_legend": false,
+        "hide_volume": false,
+        "hotlist": false,
+        "interval": "1",
+        "locale": "en",
+        "save_image": false,
+        "style": "1",
+        "symbol": "OANDA:XAUUSD",
+        "theme": "dark",
+        "timezone": "Etc/UTC",
+        "backgroundColor": "#0b1117",
+        "gridColor": "rgba(48,57,68,0.35)",
+        "watchlist": [],
+        "withdateranges": true,
+        "compareSymbols": [],
+        "studies": [],
+        "autosize": true
+       }
+      </script>
+     </div>
+    </div><div class="muted tv-note">Candles are rendered from the same XAUUSD OHLC feed used by the GoldVision analysis engine.</div></div><div id="gv-frames">Loading GoldVision indicator analysis…</div>
    <div id="gv-analysis"></div>
    <p id="gv-status" class="muted" style="font-size:12px;margin:10px 0 0">Connecting to market data provider…</p>
    <div class="notice">Market data may be indicative or delayed. BUY / SELL / WAIT readings are technical analysis only, not guaranteed predictions or financial advice.</div>
