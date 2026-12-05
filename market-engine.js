@@ -24,7 +24,7 @@
   const q=qr.status==="fulfilled"?qr.value:null;
   const b1=d1?.bars||[],b5=d5?.bars||[];
   const a1=analyze(b1),a5=analyze(b5);
-  if($("frames"))$("frames").innerHTML=frame("1 MINUTE",a1,b1)+frame("5 MINUTE",a5,b5);
+  /* TradingView now renders the 1m and 5m chart iframes; keep this engine for quote and indicator analysis. */
   if($("analysis")){
    const card=(label,a)=>'<div class="metric"><span>'+label+'</span><b>'+a.decision+'</b><span>EMA 9: '+fmt(a.ema9)+'</span><span>EMA 21: '+fmt(a.ema21)+'</span><span>RSI 14: '+fmt(a.rsi,1)+'</span><span>ATR 14: '+fmt(a.atr)+'</span><span>Close: '+fmt(a.close)+'</span><span>Candles: '+a.bars+'</span></div>';
    $("analysis").innerHTML='<div class="metrics">'+card("1 MINUTE ANALYSIS",a1)+card("5 MINUTE ANALYSIS",a5)+'</div><p class="muted">EMA trend · RSI momentum · ATR volatility · breakout structure. '+esc(a1.reason)+' '+esc(a5.reason)+'</p>';
@@ -43,9 +43,7 @@
    quoteText="Quote error: "+(qr.reason?.message||"request failed");
    if($("fresh")){$("fresh").textContent="QUOTE OFFLINE";$("fresh").style.color="#ff8585";}
   }
-  if(!fresh&&$("frames")){
-   $("frames").innerHTML=frame("1 MINUTE",{decision:"WAIT",reason:"Live quote تازہ اور مارکیٹ کھلی ثابت نہیں؛ کوئی سگنل نہیں دیا جا رہا۔",bars:b1.length},b1)+frame("5 MINUTE",{decision:"WAIT",reason:"Live quote تازہ اور مارکیٹ کھلی ثابت نہیں؛ کوئی سگنل نہیں دیا جا رہا۔",bars:b5.length},b5);
-  }
+  /* Do not overwrite the TradingView chart embeds when the quote feed is stale. */
   if($("engine-state"))$("engine-state").textContent=fresh?"Connected":"Not connected";
   if($("dot"))$("dot").style.background=fresh?"#20c997":"#e6aa4d";
   const errText=(r)=>r.status==="rejected"?(r.reason?.message||String(r.reason||"unknown error")):"";
