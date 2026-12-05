@@ -70,6 +70,68 @@ body.gv-clean .gv-world-wallpaper,body.gv-clean .gv-chart-globe{display:none}
 @media(max-width:700px){.gv-world-wallpaper{width:95vw;right:-35vw;top:20vh;opacity:.13}.tv-shell .gv-chart-globe{width:220px;height:220px;right:-5%;top:70px;opacity:.16}}
 @media(prefers-reduced-motion:reduce){.gv-globe-map{animation:none!important}}
 
+
+/* Full-dashboard transparent glass + cinematic live wallpaper */
+.gv-world-wallpaper{
+  position:fixed!important;inset:0!important;left:50%!important;top:50%!important;
+  right:auto!important;width:min(92vmin,1080px)!important;height:min(92vmin,1080px)!important;
+  transform:translate(-50%,-50%)!important;aspect-ratio:1;opacity:.34!important;
+  filter:drop-shadow(0 0 55px rgba(235,181,67,.34))!important;
+  z-index:0!important;overflow:visible
+}
+.gv-world-wallpaper svg{width:100%;height:100%;overflow:visible}
+.gv-world-wallpaper .gv-globe-map{animation:gvWorldSpin 24s linear infinite!important}
+body:not(.gv-clean):before{
+  z-index:-2!important;
+  background:
+   radial-gradient(ellipse at 50% 45%,rgba(203,145,42,.13),transparent 48%),
+   radial-gradient(ellipse at 12% 85%,rgba(31,81,142,.16),transparent 42%),
+   linear-gradient(135deg,#050812 0%,#09101c 48%,#070b14 100%)!important
+}
+.wrap{max-width:1900px!important;width:100%;padding:0 clamp(12px,2vw,34px)!important}
+header{
+  background:rgba(9,15,26,.28)!important;
+  border-bottom:1px solid rgba(255,213,132,.27)!important;
+  backdrop-filter:blur(18px) saturate(145%)!important;
+  -webkit-backdrop-filter:blur(18px) saturate(145%)!important;
+  border-radius:0 0 18px 18px;padding:16px clamp(10px,1.5vw,24px) 18px!important
+}
+.panel,.gv-frame,.tv-shell,.broker,.stat,.metric,.gv-metrics span,
+.gv-navitem,.gv-wallpaper-control,.notice{
+  background:linear-gradient(135deg,rgba(15,24,40,.36),rgba(7,13,24,.26))!important;
+  border:1px solid rgba(236,190,99,.28)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 14px 42px rgba(0,0,0,.20),0 0 22px rgba(209,153,48,.045)!important;
+  backdrop-filter:blur(22px) saturate(155%)!important;
+  -webkit-backdrop-filter:blur(22px) saturate(155%)!important
+}
+.panel{border-radius:18px!important}
+.gv-frame,.tv-shell{background:rgba(9,16,28,.28)!important}
+.tv-shell:before,.tv-shell:after{opacity:.42}
+.gv-navitem{background:rgba(10,18,31,.32)!important}
+.gv-navitem:first-child{background:linear-gradient(135deg,rgba(199,145,48,.28),rgba(9,18,31,.34))!important}
+.stat,.metric,.gv-metrics span{background:rgba(8,15,26,.28)!important}
+.field input,.field select{
+  background:rgba(5,10,19,.38)!important;
+  border:1px solid rgba(231,187,100,.34)!important;
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)
+}
+.gv-wallpaper-control{background:rgba(12,20,34,.34)!important}
+.broker{background:linear-gradient(145deg,rgba(69,48,17,.28),rgba(9,16,28,.30))!important}
+#gv-engine,.sidecol .panel{background:linear-gradient(135deg,rgba(13,22,37,.32),rgba(7,13,24,.24))!important}
+.tv-shell{background:rgba(7,13,23,.24)!important}
+body.gv-clean .panel,body.gv-clean .gv-frame,body.gv-clean .tv-shell,
+body.gv-clean .stat,body.gv-clean .metric,body.gv-clean .gv-metrics span,
+body.gv-clean .gv-navitem{background:#0d1522!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+@media(min-width:1400px){
+ .layout{grid-template-columns:150px minmax(0,1.75fr) minmax(320px,.78fr)!important;gap:18px!important}
+ .panel{padding:20px!important}
+}
+@media(max-width:700px){
+ .gv-world-wallpaper{width:125vw!important;height:125vw!important;opacity:.19!important}
+ .panel,.gv-frame,.tv-shell{backdrop-filter:blur(14px)!important;-webkit-backdrop-filter:blur(14px)!important}
+}
+@media(prefers-reduced-motion:reduce){.gv-world-wallpaper .gv-globe-map{animation:gvWorldSpin 24s linear infinite!important}}
+
 </style>
 </head>
 <body>
