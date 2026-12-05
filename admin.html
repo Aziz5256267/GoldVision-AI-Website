@@ -15,6 +15,27 @@
 <section id="gv-engine" class="panel"><div class="panel-head"><div><div class="eyebrow">PRICE ACTION</div><h2>Live Candlestick Charts · XAUUSD</h2></div><span class="pill">AUTO REFRESH · 10 SEC</span></div><div id="gv-frames" class="chart-grid"><div class="chartbox muted">Loading 1-minute candles…</div><div class="chartbox muted">Loading 5-minute candles…</div></div><p class="muted" id="gv-status" style="font-size:11px;margin:12px 0 0">Connecting to market data provider…</p></section>
 <div class="lower"><section class="panel"><div class="panel-head"><div><div class="eyebrow">TECHNICAL INDICATORS</div><h2>Market Analysis</h2></div><span class="pill">EMA · RSI · ATR · STRUCTURE</span></div><div id="gv-analysis" class="muted">Waiting for market candles…</div></section>
 <section class="panel"><div class="panel-head"><div><div class="eyebrow">ACCOUNT MANAGEMENT</div><h2>Registered Accounts</h2></div><span class="pill" id="count">— ACCOUNTS</span></div><div id="users" class="muted">Loading accounts…</div></section></div>
+<section class="panel" id="gv-h1-strategy">
+<div class="panel-head"><div><div class="eyebrow">GOLD TREND SYSTEM · XAUUSD</div><h2>1-Hour Trend Strategy</h2><p class="muted" style="margin:5px 0 0;font-size:12px">EMA 50 / EMA 200 · RSI 14 · ATR 14 · 2R target</p></div><span class="pill">H1 · STRATEGY VIEW</span></div>
+<div class="chartbox" style="padding:10px">
+<div class="charthead"><b class="tf">XAUUSD · 1H CANDLESTICKS</b><span class="pill">TradingView chart</span></div>
+<div style="height:430px;min-height:330px;width:100%;overflow:hidden;border-radius:9px">
+<iframe title="XAUUSD 1 hour candlestick chart with EMA and RSI indicators" src="https://s.tradingview.com/widgetembed/?frameElementId=goldvision-admin-xauusd-h1&symbol=OANDA%3AXAUUSD&interval=60&hidesidetoolbar=0&symboledit=1&saveimage=0&toolbarbg=%23090f17&studies=STD%3BEMA%2CSTD%3BRSI&theme=dark&style=1&timezone=Etc%2FUTC&withdateranges=1&hideideas=1&locale=en" style="width:100%;height:100%;border:0" loading="lazy" allowtransparency="true" allowfullscreen></iframe>
+</div>
+</div>
+<div class="lower" style="margin-top:14px">
+<div class="chartbox"><div class="eyebrow">LONG / BUY CONDITIONS</div><h2 style="margin:5px 0 8px;color:var(--green)">Bullish trend continuation</h2><p class="muted">EMA 50 above EMA 200, H1 close above EMA 200, and RSI 14 crosses above 50. Entry is evaluated only after the hourly candle closes.</p></div>
+<div class="chartbox"><div class="eyebrow">SHORT / SELL CONDITIONS</div><h2 style="margin:5px 0 8px;color:var(--red)">Bearish trend continuation</h2><p class="muted">EMA 50 below EMA 200, H1 close below EMA 200, and RSI 14 crosses below 50. Entry is evaluated only after the hourly candle closes.</p></div>
+</div>
+<div class="metrics">
+<div class="metric"><span>RISK PER TRADE</span><b>1%</b></div>
+<div class="metric"><span>STOP LOSS</span><b>2 × ATR(14)</b></div>
+<div class="metric"><span>TAKE PROFIT</span><b>2R</b></div>
+<div class="metric"><span>DAILY TRADE CAP</span><b>3</b></div>
+<div class="metric"><span>DAILY LOSS LIMIT</span><b>3%</b></div>
+</div>
+<div class="notice" style="margin-top:13px">Strategy rules are displayed for review. This panel does not yet generate an automated H1 signal or contain verified Trader.AI backtest results. Backtest statistics must be populated from an actual completed run; no performance is assumed or invented.</div>
+</section>
 <section class="panel"><div class="eyebrow">SYSTEM INFORMATION</div><h2 style="margin:5px 0 10px">Engine & Data Status</h2><p class="notice">GoldVision AI is an analysis-only tool. It does not place trades. Candles and prices depend on the external indicative market-data feed. If the provider is offline, closed, or stale, the dashboard will show WAIT rather than inventing a signal. Tick volume is not centralized exchange volume.</p></section>
 </main><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
 const URL="https://tlkdlcrjycsggufioitf.supabase.co",KEY="sb_publishable_FzZE9Ktv5qQ-Uu7tcO73gQ_sojJ_INf";const sb=supabase.createClient(URL,KEY);const el=id=>document.getElementById(id);
