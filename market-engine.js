@@ -71,6 +71,8 @@
   const d5=r5.status==="fulfilled"?r5.value:null;
   const q=qr.status==="fulfilled"?qr.value:null;
   const b1=d1?.bars||[],b5=d5?.bars||[];
+  const chartNode=document.getElementById("tradingview_chart");
+  if(chartNode) chartNode.innerHTML=chart(b1);
   const a1=analyze(b1),a5=analyze(b5);
   if($("frames"))$("frames").innerHTML=frame("1 MINUTE · XAUUSD",a1,b1)+frame("5 MINUTE · XAUUSD",a5,b5);
   /* GoldVision renders its own SVG candlestick chart from provider OHLC data. */
