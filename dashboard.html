@@ -23,20 +23,50 @@ h1,h2,h3,p{margin-top:0}h1{color:var(--gold2);font-size:22px;margin-bottom:3px}h
 .metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.metric{min-width:0;background:#0b1117;border:1px solid #29313a;border-radius:9px;padding:11px;display:grid;gap:5px;color:var(--muted);font-size:11px}.metric b{color:var(--gold2);font-size:15px}.section-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}.kv{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #29313a;color:var(--muted);font-size:12px}.kv b{color:#e8edf2}
 a{color:var(--gold2);text-decoration:none}.foot{padding:12px 2px 28px;color:var(--muted);font-size:11px}
 @media(max-width:1100px){.layout{grid-template-columns:minmax(0,1fr)}.sidecol{display:grid;grid-template-columns:1fr 1fr;gap:12px}.sidecol .panel{margin:0}.sidecol .panel:last-child{grid-column:1/-1}}@media(max-width:600px){#tradingview_chart{min-height:460px;height:460px}.sidecol{grid-template-columns:1fr}.sidecol .panel:last-child{grid-column:auto}.metrics{grid-template-columns:1fr}body{padding:10px}.panel{padding:13px}.stats{grid-template-columns:1fr 1fr}.gv-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.trade-grid{grid-template-columns:1fr 1fr}h1{font-size:19px}}
-.field input:focus{outline:1px solid var(--gold);border-color:var(--gold)}.secondary{border:1px solid var(--line)}#broker-positions .history{min-width:430px}#broker-positions .history td{vertical-align:middle}</style>
+.field input:focus{outline:1px solid var(--gold);border-color:var(--gold)}.secondary{border:1px solid var(--line)}#broker-positions .history{min-width:430px}#broker-positions .history td{vertical-align:middle}/* GoldVision cinematic dashboard refresh */
+:root{--bg:#050810;--line:rgba(205,166,83,.24);--gold:#e8b84f;--gold2:#ffe2a0;--muted:#aab4c3}
+body{padding:0;background:#050810;color:#f5f7fb;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:radial-gradient(ellipse at 72% 28%,rgba(183,119,24,.2),transparent 36%),radial-gradient(ellipse at 15% 80%,rgba(34,70,125,.16),transparent 40%),linear-gradient(135deg,#050810,#0a101c 55%,#080b12);background-size:160% 160%;animation:gvAmbient 24s ease-in-out infinite alternate}
+body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.22;background-image:radial-gradient(circle at 15% 24%,#e9b84f 0 1px,transparent 2px),radial-gradient(circle at 75% 68%,#e9b84f 0 1px,transparent 2px);background-size:170px 190px,230px 210px;animation:gvParticles 35s linear infinite}
+@keyframes gvAmbient{from{background-position:0% 40%}to{background-position:100% 60%}}@keyframes gvParticles{from{transform:translateY(0)}to{transform:translateY(-35px)}}
+.wrap{max-width:1700px;padding:0 18px;margin:auto}header{padding:15px 4px 17px;border-bottom:1px solid var(--line);background:linear-gradient(90deg,rgba(5,8,16,.96),rgba(12,17,28,.86))}
+.brand{font-size:26px;letter-spacing:1.3px;text-shadow:0 0 22px rgba(232,184,79,.3)}
+.panel{background:linear-gradient(145deg,rgba(13,21,35,.92),rgba(7,12,22,.94));border:1px solid rgba(195,157,77,.22);border-radius:16px;box-shadow:0 12px 36px rgba(0,0,0,.22);backdrop-filter:blur(9px)}
+.layout{grid-template-columns:132px minmax(0,1.65fr) minmax(300px,.78fr);gap:13px}
+.layout>.gv-sidebar{display:flex;flex-direction:column;gap:9px;position:sticky;top:12px;align-self:start}
+.gv-navitem{display:flex;align-items:center;gap:10px;padding:13px 10px;border:1px solid rgba(207,168,83,.16);border-radius:12px;background:rgba(11,18,30,.88);color:#d8deea;font-weight:750;font-size:12px}
+.gv-navitem:first-child{border-color:#dcae48;background:linear-gradient(135deg,rgba(204,147,39,.28),rgba(13,20,32,.94));color:#ffe1a0}
+.gv-navicon{font-size:18px;width:22px;text-align:center;color:#e9bd5b}
+#gv-engine{border-color:rgba(225,177,72,.34);background:linear-gradient(145deg,rgba(12,18,30,.82),rgba(7,11,20,.94))}
+.tv-shell{position:relative;isolation:isolate;overflow:hidden;padding:12px;border:1px solid rgba(226,180,77,.32);background:radial-gradient(ellipse at 75% 25%,rgba(232,169,53,.28),transparent 42%),radial-gradient(ellipse at 15% 90%,rgba(159,100,23,.23),transparent 44%),linear-gradient(130deg,#0a111e,#121522 52%,#080d16);box-shadow:inset 0 0 55px rgba(218,160,48,.08),0 0 24px rgba(199,139,35,.08)}
+.tv-shell:before{content:"";position:absolute;z-index:-1;width:330px;height:330px;right:12%;top:14%;border-radius:50%;border:1px solid rgba(242,190,83,.3);box-shadow:0 0 28px rgba(227,166,55,.24),inset 0 0 40px rgba(227,166,55,.16);background:radial-gradient(circle at 35% 35%,rgba(255,220,135,.22),rgba(190,121,23,.08) 42%,transparent 68%);animation:gvOrb 16s ease-in-out infinite alternate}
+.tv-shell:after{content:"";position:absolute;z-index:-1;left:-20%;right:-20%;top:52%;height:2px;background:linear-gradient(90deg,transparent,rgba(255,194,76,.7),transparent);filter:blur(2px);animation:gvSweep 9s ease-in-out infinite}
+@keyframes gvOrb{from{transform:translate3d(0,0,0) scale(.94)}to{transform:translate3d(-22px,15px,0) scale(1.06)}}@keyframes gvSweep{0%,100%{opacity:.25;transform:translateX(-8%) rotate(-12deg)}50%{opacity:.9;transform:translateX(8%) rotate(-12deg)}}
+.tv-head b{color:#ffe0a0}#tradingview_chart{position:relative;z-index:1;border-radius:10px;overflow:hidden}
+.gv-frame,.gv-metrics span,.stat,.metric{background:rgba(7,13,23,.88);border-color:rgba(193,158,85,.2)}.stat b,.metric b{color:#ffe0a0}
+.broker{background:linear-gradient(145deg,rgba(37,29,16,.96),rgba(10,16,26,.96));border-color:rgba(224,174,67,.5)}
+.buy{background:linear-gradient(135deg,#13b981,#087451);box-shadow:0 5px 18px rgba(19,185,129,.2)}.sell{background:linear-gradient(135deg,#fa5b65,#a8203a);box-shadow:0 5px 18px rgba(250,91,101,.18)}
+.gv-wallpaper-control{display:flex;align-items:center;gap:9px;border:1px solid rgba(225,177,72,.3);background:rgba(13,20,32,.9);padding:7px 10px;border-radius:11px;color:#f3d99e;font-size:12px;font-weight:700}
+.gv-switch{appearance:none;width:38px;height:21px;border-radius:20px;background:#424b59;position:relative;cursor:pointer;outline:none;transition:.2s}.gv-switch:checked{background:#bd8b2e}.gv-switch:before{content:"";position:absolute;width:15px;height:15px;border-radius:50%;background:white;top:3px;left:3px;transition:.2s}.gv-switch:checked:before{left:20px}
+body.gv-clean:before{background:#080e18}body.gv-clean:after{display:none}body.gv-clean .tv-shell{background:#0b1117;box-shadow:none}body.gv-clean .tv-shell:before,body.gv-clean .tv-shell:after{display:none}body.gv-clean .panel{backdrop-filter:none}
+@media(max-width:1100px){.layout{grid-template-columns:1fr}.layout>.gv-sidebar{position:static;display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}.gv-navitem{justify-content:center;padding:9px 4px}.gv-navitem span:last-child{display:none}}
+@media(max-width:600px){.wrap{padding:0 9px}.layout>.gv-sidebar{grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}.gv-navitem{font-size:10px;padding:9px 2px}.gv-navicon{font-size:17px}#tradingview_chart{min-height:460px;height:460px}.tv-shell:before{width:220px;height:220px;right:3%}header{align-items:flex-start}.brand{font-size:22px}}
+
+</style>
 </head>
 <body>
 <main class="wrap">
-<header><div><div class="brand">✦ GOLDVISION AI</div><div class="sub">Professional Market Intelligence & Trading Workspace</div></div><div style="display:flex;align-items:center;gap:10px"><span class="pill">SECURE USER WORKSPACE</span><button id="logout" type="button">Log out</button></div></header>
+<header><div><div class="brand">✦ GOLDVISION AI</div><div class="sub">Professional Market Intelligence & Trading Workspace</div></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><label class="gv-wallpaper-control" for="gv-wallpaper-toggle">Gold AI Wallpaper <input class="gv-switch" id="gv-wallpaper-toggle" type="checkbox" checked></label><span class="pill">LIVE MARKET WORKSPACE</span><button id="logout" type="button">Log out</button></div></header>
 <section class="panel">
  <div class="topline"><div><h1 id="welcome">Loading your account…</h1><div id="status" class="muted">Checking secure session…</div></div><span class="pill">GOLDVISION TERMINAL</span></div>
 </section>
 <div class="layout">
+ <nav class="gv-sidebar" aria-label="Dashboard navigation"><div class="gv-navitem"><span class="gv-navicon">⌂</span><span>Dashboard</span></div><div class="gv-navitem"><span class="gv-navicon">↗</span><span>Trading</span></div><div class="gv-navitem"><span class="gv-navicon">▥</span><span>Analytics</span></div><div class="gv-navitem"><span class="gv-navicon">◷</span><span>Trade History</span></div><div class="gv-navitem"><span class="gv-navicon">⚙</span><span>Settings</span></div><div class="gv-navitem"><span class="gv-navicon">?</span><span>Help</span></div></nav>
  <div class="maincol">
   <section class="panel" id="gv-engine">
-   <div class="section-head"><div><h2 style="margin:0">XAUUSD · Gold Market</h2><div class="market-meta">Gold Spot · USD · Native GoldVision candlestick engine</div></div><span class="pill" id="gv-fresh">Checking market…</span></div>
+   <div class="section-head"><div><h2 style="margin:0">XAUUSD · Gold Market</h2><div class="market-meta">Gold Spot · USD · TradingView Advanced Candlestick Chart</div></div><span class="pill" id="gv-fresh">Checking market…</span></div>
    <div style="display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin:12px 0"><div><span class="muted">Indicative market price</span><div id="gv-price">—</div><div id="gv-quote-time" class="market-meta"></div></div><div class="market-meta">TIMEFRAMES · 1 MIN / 5 MIN</div></div>
-   <div class="tv-shell"><div class="tv-head"><b>GoldVision Live Candlestick Chart</b><span class="pill">1 MINUTE · OHLC FEED</span></div><div id="tradingview_chart" aria-label="TradingView XAUUSD chart">
+   <div class="tv-shell"><div class="tv-head"><b>TradingView · XAUUSD Live Chart</b><span class="pill">1 MINUTE · OHLC FEED</span></div><div id="tradingview_chart" aria-label="TradingView XAUUSD chart">
      <div class="tradingview-widget-container" style="height:500px;width:100%">
       <div class="tradingview-widget-container__widget" style="height:calc(100% - 32px);width:100%"></div>
       <div class="tradingview-widget-copyright" style="font-size:11px;padding-top:4px"><a href="https://www.tradingview.com/symbols/OANDA-XAUUSD/" rel="noopener nofollow" target="_blank">XAUUSD chart</a> <span>by TradingView</span></div>
@@ -57,7 +87,7 @@ a{color:var(--gold2);text-decoration:none}.foot{padding:12px 2px 28px;color:var(
         "symbol": "OANDA:XAUUSD",
         "theme": "dark",
         "timezone": "Etc/UTC",
-        "backgroundColor": "#0b1117",
+        "backgroundColor": "rgba(8,12,18,0.72)",
         "gridColor": "rgba(48,57,68,0.35)",
         "watchlist": [],
         "withdateranges": true,
@@ -67,7 +97,7 @@ a{color:var(--gold2);text-decoration:none}.foot{padding:12px 2px 28px;color:var(
        }
       </script>
      </div>
-    </div><div class="muted tv-note">Candles are rendered from the same XAUUSD OHLC feed used by the GoldVision analysis engine.</div></div><div id="gv-frames">Loading GoldVision indicator analysis…</div>
+    </div><div class="muted tv-note">TradingView chart with animated GoldVision AI backdrop. Toggle Wallpaper off for a clean chart workspace.</div></div><div id="gv-frames">Loading GoldVision indicator analysis…</div>
    <div id="gv-analysis"></div>
    <p id="gv-status" class="muted" style="font-size:12px;margin:10px 0 0">Connecting to market data provider…</p>
    <div class="notice">Market data may be indicative or delayed. BUY / SELL / WAIT readings are technical analysis only, not guaranteed predictions or financial advice.</div>
@@ -193,5 +223,6 @@ el("broker-disconnect").addEventListener("click",disconnectBroker);
 el("trade-buy").addEventListener("click",()=>placeDemoTrade("BUY"));
 el("trade-sell").addEventListener("click",()=>placeDemoTrade("SELL"));
 </script>
-<script src="market-engine.js?v=14"></script>
+<script>(()=>{const t=document.getElementById("gv-wallpaper-toggle");if(!t)return;const saved=localStorage.getItem("gv-wallpaper");const enabled=saved===null?true:saved==="on";t.checked=enabled;document.body.classList.toggle("gv-clean",!enabled);t.addEventListener("change",()=>{document.body.classList.toggle("gv-clean",!t.checked);localStorage.setItem("gv-wallpaper",t.checked?"on":"off");});})();</script>
+<script src="market-engine.js?v=15"></script>
 </body></html>
