@@ -47,7 +47,7 @@
    metric("Stochastic %K",fmt(a.stochastic,1)),metric("ADX 14",adxData?fmt(adxData.value,1):"—"),
    metric("+DI",adxData?fmt(adxData.plusDI,1):"—"),metric("−DI",adxData?fmt(adxData.minusDI,1):"—"),metric("Closed candles",a.bars??0)
   ].join("");
-  return '<div class="gv-frame"><div class="gv-frame-head"><b>'+label+'</b><b style="color:'+color+'">'+a.decision+'</b></div>'+chart(bars)+'<div class="gv-metrics">'+rows+'</div><p class="muted">'+esc(a.reason)+'</p></div>';
+  return '<div class="gv-frame"><div class="gv-frame-head"><b>'+label+' · GOLDVISION ANALYSIS</b><b style="color:'+color+'">'+a.decision+'</b></div><div class="gv-metrics">'+rows+'</div><p class="muted">'+esc(a.reason)+'</p></div>';
  }
  function riskPanel(id,analysis,entry,isFresh){
   const node=document.getElementById(id);if(!node)return;
