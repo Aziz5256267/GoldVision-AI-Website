@@ -5,57 +5,69 @@
 <title>GoldVision AI | Trading Workspace</title>
 <style>
 :root{color-scheme:dark;--bg:#090c10;--panel:#131920;--panel2:#0d131a;--line:#303944;--gold:#d8ad55;--gold2:#f4d58a;--muted:#9aa4af;--green:#20c997;--red:#ff647c}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0,#282014 0,transparent 35%),var(--bg);color:#f4f6f8;font:14px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Arial;padding:18px}.wrap{max-width:1180px;margin:auto}
-header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:8px 0 20px;border-bottom:1px solid var(--line)}
-.brand{font-weight:900;letter-spacing:.6px;color:var(--gold2);font-size:20px}.sub{color:var(--muted);font-size:12px}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0,#282014 0,transparent 35%),var(--bg);color:#f4f6f8;font:14px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Arial;padding:16px}.wrap{max-width:1440px;margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:8px 0 17px;border-bottom:1px solid var(--line)}
+.brand{font-weight:900;letter-spacing:.7px;color:var(--gold2);font-size:21px}.sub{color:var(--muted);font-size:12px}
 button{border:0;border-radius:8px;padding:10px 15px;background:var(--gold);color:#171108;font-weight:800;cursor:pointer}button:disabled{opacity:.48;cursor:not-allowed}
-.panel{background:linear-gradient(145deg,var(--panel),#10151b);border:1px solid var(--line);border-radius:14px;padding:18px;margin:16px 0}
-h1,h2,h3,p{margin-top:0}h1{color:var(--gold2);font-size:24px;margin-bottom:3px}h2{font-size:17px;margin-bottom:8px}h3{font-size:14px;margin-bottom:5px}.muted{color:var(--muted)}
-.pill{display:inline-block;border:1px solid var(--line);border-radius:30px;padding:4px 9px;font-size:11px;color:var(--gold2)}
+.panel{background:linear-gradient(145deg,var(--panel),#10151b);border:1px solid var(--line);border-radius:14px;padding:16px;margin:14px 0;min-width:0}
+h1,h2,h3,p{margin-top:0}h1{color:var(--gold2);font-size:22px;margin-bottom:3px}h2{font-size:16px;margin-bottom:7px}h3{font-size:13px;margin-bottom:5px}.muted{color:var(--muted)}
+.pill{display:inline-block;border:1px solid var(--line);border-radius:30px;padding:4px 9px;font-size:11px;color:var(--gold2);white-space:nowrap}
 .topline{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-#gv-price{font-size:25px;color:var(--gold2);font-weight:850}.market-meta{font-size:12px;color:var(--muted)}
-.gv-frame{border:1px solid #303944;border-radius:12px;padding:15px;margin:12px 0;background:#0d131a}.gv-frame-head{display:flex;justify-content:space-between;gap:12px}.gv-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin-top:12px}.gv-metrics span{color:#9aa4af;font-size:12px}.gv-metrics b{display:block;color:#f4d58a;font-size:16px}
+#gv-price{font-size:27px;color:var(--gold2);font-weight:850}.market-meta{font-size:12px;color:var(--muted)}
+.gv-frame{border:1px solid #303944;border-radius:12px;padding:13px;margin:12px 0;background:#0d131a;min-width:0}.gv-frame-head{display:flex;justify-content:space-between;gap:12px}.gv-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}.gv-metrics span{display:block;background:#111820;border:1px solid #27313b;border-radius:8px;padding:7px;color:#9aa4af;font-size:11px;min-width:0;overflow-wrap:anywhere}.gv-metrics b{display:block;color:#f4d58a;font-size:14px;margin-top:2px}
 .broker{border-color:#71582e;background:linear-gradient(145deg,#1b1a16,#11161c)}.broker-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.broker-brand{display:flex;align-items:center;gap:10px}.broker-icon{width:42px;height:42px;border:1px solid #71582e;background:#2a2113;border-radius:11px;display:grid;place-items:center;color:var(--gold2);font-weight:900;font-size:19px}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:14px}.stat{background:#0b1117;border:1px solid #29313a;border-radius:9px;padding:11px}.stat small{display:block;color:var(--muted);font-size:11px}.stat b{display:block;color:#e8edf2;font-size:16px;margin-top:3px}
+.layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,.85fr);gap:14px;align-items:start}.maincol,.sidecol{min-width:0}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-top:13px}.stat{background:#0b1117;border:1px solid #29313a;border-radius:9px;padding:11px;min-width:0}.stat small{display:block;color:var(--muted);font-size:11px}.stat b{display:block;color:#e8edf2;font-size:16px;margin-top:3px}
 .trade-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field label{display:block;color:var(--muted);font-size:11px;margin-bottom:5px}.field input,.field select{width:100%;padding:11px;border-radius:8px;border:1px solid var(--line);background:#090e13;color:#e8edf2}.trade-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.buy{background:#147a5d;color:white}.sell{background:#9c3348;color:white}
 .notice{border:1px solid #6c542d;background:#d8ad550d;color:#d7c18f;border-radius:9px;padding:11px 12px;font-size:12px;margin-top:12px}
-.history{width:100%;border-collapse:collapse;font-size:12px}.history th,.history td{text-align:left;padding:9px;border-bottom:1px solid var(--line);color:var(--muted)}
+.history{width:100%;border-collapse:collapse;font-size:12px}.history th,.history td{text-align:left;padding:10px;border-bottom:1px solid var(--line);color:var(--muted)}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}.kv{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #29313a;color:var(--muted);font-size:12px}.kv b{color:#e8edf2}
 a{color:var(--gold2);text-decoration:none}.foot{padding:12px 2px 28px;color:var(--muted);font-size:11px}
-@media(max-width:700px){body{padding:12px}.grid2{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.panel{padding:14px}.trade-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:850px){.layout{grid-template-columns:1fr}}@media(max-width:560px){body{padding:10px}.panel{padding:13px}.stats{grid-template-columns:1fr 1fr}.gv-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.trade-grid{grid-template-columns:1fr 1fr}h1{font-size:19px}}
 </style>
 </head>
 <body>
 <main class="wrap">
-<header><div><div class="brand">✦ GOLDVISION AI</div><div class="sub">Your private Forex trading workspace</div></div><button id="logout">Log out</button></header>
+<header><div><div class="brand">✦ GOLDVISION AI</div><div class="sub">Professional Market Intelligence & Trading Workspace</div></div><div style="display:flex;align-items:center;gap:10px"><span class="pill">SECURE USER WORKSPACE</span><button id="logout" type="button">Log out</button></div></header>
 <section class="panel">
-<div class="topline"><div><h1 id="welcome">Loading your account…</h1><div id="status" class="muted">Checking secure session…</div></div><span class="pill">USER WORKSPACE</span></div>
+ <div class="topline"><div><h1 id="welcome">Loading your account…</h1><div id="status" class="muted">Checking secure session…</div></div><span class="pill">GOLDVISION TERMINAL</span></div>
 </section>
-<section class="panel" id="gv-engine">
-<div class="topline"><div><h2>XAUUSD Market Intelligence</h2><div class="market-meta">Gold Spot · USD · Proprietary GoldVision chart engine</div></div><span class="pill" id="gv-fresh">Checking market…</span></div>
-<div style="margin:12px 0"><span class="muted">Indicative market price</span><div id="gv-price">—</div><div id="gv-quote-time" class="market-meta"></div></div>
-<div id="gv-frames">Loading native candlestick analysis…</div>
-<p id="gv-status" class="muted" style="font-size:12px;margin-bottom:0">Connecting to market data provider…</p>
-<div class="notice">GoldVision charts and analysis are informational. Prices may be indicative; signals are not guarantees.</div>
-</section>
-<section class="panel broker">
-<div class="broker-head"><div class="broker-brand"><div class="broker-icon">M</div><div><h2 style="margin:0">Connect Your MT5 Broker</h2><div class="sub">Use your existing broker account inside GoldVision AI</div></div></div><span class="pill">NOT CONNECTED</span></div>
-<p class="muted" style="margin:14px 0 10px">Your broker account will remain with your broker. A secure, broker-authorized integration is required before account access can be enabled.</p>
-<button type="button" disabled>Connect MT5 · Coming Soon</button>
-<div class="notice">Connection is not active yet. Do not enter or share your MT5 password on this page. We will enable this only after an approved broker API/integration is available.</div>
-</section>
-<div class="grid2">
-<section class="panel"><h2>My Trading Account</h2><div class="sub">Account information appears after a verified broker connection.</div><div class="stats"><div class="stat"><small>BALANCE</small><b>—</b></div><div class="stat"><small>EQUITY</small><b>—</b></div><div class="stat"><small>FREE MARGIN</small><b>—</b></div><div class="stat"><small>OPEN TRADES</small><b>—</b></div></div></section>
-<section class="panel"><h2>Place a Trade</h2><div class="sub">Order execution will be enabled only after broker authorization and demo testing.</div><div class="trade-grid" style="margin-top:12px"><div class="field"><label>SYMBOL</label><select disabled><option>XAUUSD</option></select></div><div class="field"><label>LOT SIZE</label><input disabled value="0.01"></div><div class="field"><label>STOP LOSS (OPTIONAL)</label><input disabled placeholder="Price"></div><div class="field"><label>TAKE PROFIT</label><input disabled placeholder="Price"></div></div><div class="trade-actions"><button class="buy" disabled>BUY</button><button class="sell" disabled>SELL</button></div><div class="notice">Trading is disabled. No orders can be sent from this dashboard yet.</div></section>
+<div class="layout">
+ <div class="maincol">
+  <section class="panel" id="gv-engine">
+   <div class="section-head"><div><h2 style="margin:0">XAUUSD · Gold Market</h2><div class="market-meta">Gold Spot · USD · Native GoldVision candlestick engine</div></div><span class="pill" id="gv-fresh">Checking market…</span></div>
+   <div style="display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin:12px 0"><div><span class="muted">Indicative market price</span><div id="gv-price">—</div><div id="gv-quote-time" class="market-meta"></div></div><div class="market-meta">TIMEFRAMES · 1 MIN / 5 MIN</div></div>
+   <div id="gv-frames">Loading native candlestick analysis…</div>
+   <div id="gv-analysis"></div>
+   <p id="gv-status" class="muted" style="font-size:12px;margin:10px 0 0">Connecting to market data provider…</p>
+   <div class="notice">Market data may be indicative or delayed. BUY / SELL / WAIT readings are technical analysis only, not guaranteed predictions or financial advice.</div>
+  </section>
+  <section class="panel"><div class="section-head"><h2 style="margin:0">My Trading Account</h2><span class="pill">BROKER DATA · PENDING</span></div><div class="sub">Account metrics will appear after a verified broker connection.</div><div class="stats"><div class="stat"><small>BALANCE</small><b>—</b></div><div class="stat"><small>EQUITY</small><b>—</b></div><div class="stat"><small>FREE MARGIN</small><b>—</b></div><div class="stat"><small>OPEN POSITIONS</small><b>—</b></div></div></section>
+  <section class="panel"><div class="section-head"><h2 style="margin:0">Trading History</h2><span class="pill">AWAITING BROKER</span></div><div class="sub">Broker-confirmed orders and closed trades will appear here after integration.</div><div style="overflow-x:auto;margin-top:10px"><table class="history"><thead><tr><th>TIME</th><th>SYMBOL</th><th>TYPE</th><th>VOLUME</th><th>RESULT</th></tr></thead><tbody><tr><td colspan="5">No broker connection · No trading records</td></tr></tbody></table></div></section>
+ </div>
+ <aside class="sidecol">
+  <section class="panel broker">
+   <div class="broker-head"><div class="broker-brand"><div class="broker-icon">↔</div><div><h2 style="margin:0">Connect Your Broker</h2><div class="sub">Your broker account · Your control</div></div></div><span class="pill">NOT CONNECTED</span></div>
+   <p class="muted" style="margin:14px 0 10px">Create your GoldVision account first, then connect a supported broker using its approved API or secure authorization method.</p>
+   <div class="field"><label>SELECT BROKER</label><select disabled><option>Broker integrations are being prepared</option></select></div>
+   <button type="button" disabled style="width:100%;margin-top:11px">Connect Broker · Coming Soon</button>
+   <div class="notice">No broker is connected yet. Never enter or share broker passwords in this page. Each broker requires its own approved integration.</div>
+  </section>
+  <section class="panel"><h2>Place a Trade</h2><div class="sub">Order panel preview · execution disabled until authorized broker integration and demo testing.</div>
+   <div class="trade-grid" style="margin-top:13px"><div class="field"><label>SYMBOL</label><select disabled><option>XAUUSD</option></select></div><div class="field"><label>LOT SIZE</label><input disabled value="0.01"></div><div class="field"><label>STOP LOSS (OPTIONAL)</label><input disabled placeholder="Optional price"></div><div class="field"><label>TAKE PROFIT (OPTIONAL)</label><input disabled placeholder="Optional price"></div></div>
+   <div class="trade-actions"><button class="buy" disabled>BUY</button><button class="sell" disabled>SELL</button></div>
+   <div class="notice">Trading is currently disabled. SL and TP are designed as optional fields; no order will require them by default.</div>
+  </section>
+  <section class="panel"><h2>Terminal Features</h2><div class="kv"><span>Native candlestick chart</span><b>Available</b></div><div class="kv"><span>Technical indicators</span><b>Analysis engine</b></div><div class="kv"><span>Broker account sync</span><b>In development</b></div><div class="kv"><span>Live order execution</span><b>Not enabled</b></div></section>
+ </aside>
 </div>
-<section class="panel"><h2>Trading History</h2><div class="sub">Broker-confirmed order history will appear here after integration.</div><div style="overflow-x:auto;margin-top:10px"><table class="history"><thead><tr><th>TIME</th><th>SYMBOL</th><th>TYPE</th><th>VOLUME</th><th>RESULT</th></tr></thead><tbody><tr><td colspan="5">No broker connection · No trading records</td></tr></tbody></table></div></section>
 <section class="panel"><a href="index.html">← Back to website</a></section>
-<div class="foot">GoldVision AI · Analysis and trading tools are subject to broker availability, permissions and applicable laws.</div>
+<div class="foot">GoldVision AI · Broker access, account data and order execution require verified provider permissions, security controls and applicable legal approvals.</div>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const URL="https://tlkdlcrjycsggufioitf.supabase.co",KEY="sb_publishable_FzZE9Ktv5qQ-Uu7tcO73gQ_sojJ_INf";const sb=supabase.createClient(URL,KEY);const el=id=>document.getElementById(id);
-(async()=>{const {data:{user}}=await sb.auth.getUser();if(!user){location.href="auth.html";return}const {data:p,error}=await sb.from("profiles").select("role,full_name").eq("id",user.id).single();if(error){el("status").textContent=error.message;return}if(p.role==="admin"){location.href="admin.html";return}el("welcome").textContent="Welcome, "+(p.full_name||user.email);el("status").textContent="Signed in as "+user.email})();
+(async()=>{const {data:{user}}=await sb.auth.getUser();if(!user){location.href="auth.html";return}const {data:p,error}=await sb.from("profiles").select("role,full_name").eq("id",user.id).single();if(error){el("status").textContent=error.message;return}if(p.role==="admin"){location.href="admin.html";return}el("welcome").textContent="Welcome, "+(p.full_name||user.email);el("status").textContent="Signed in as "+user.email})().catch(e=>{el("status").textContent="Account check failed: "+(e.message||"Please sign in again.")});
 el("logout").onclick=async()=>{const b=el("logout");b.disabled=true;b.textContent="Logging out…";try{await Promise.race([sb.auth.signOut({scope:"local"}),new Promise(resolve=>setTimeout(resolve,1800))]);}catch(e){}location.replace("auth.html");};
 </script>
-<script src="market-engine.js?v=12"></script>
+<script src="market-engine.js?v=13"></script>
 </body></html>
